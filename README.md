@@ -24,7 +24,7 @@
 
 ## 🌐 Live Deployment
 - **Live App:** `https://github.io`
-- **Command Center:** [Ashes Fall King (`TRTT-VOYAGE`)](https://github.io)
+- **Command Center:** https://github.com/TRTT-VOYAGE/trttvoyage-ashes-fall-king
 
 ---
 
