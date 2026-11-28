@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Unix Epoch &amp; ISO Timestamp Falcon</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .epoch-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Live Epoch Banner */
+    .live-epoch {
+      background: linear-gradient(145deg, rgba(255, 85, 0, 0.16), rgba(14, 15, 24, 0.96));
+      border: 1px solid var(--border-fire);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .epoch-num {
+      font-family: "Courier New", Courier, monospace;
+      font-size: clamp(1.6rem, 3.8vw, 2.35rem);
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 0.72rem 0.85rem;
+      color: #fff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      color-scheme: dark;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .out-row {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .out-row span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .out-row strong {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .mini-btn {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="epoch-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Unix Epoch &amp; Timestamp Falcon</h1>
+          <span>TRTT VOYAGE • SYSTEM CLOCK CONVERTER</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <section class="live-epoch">
+      <div>
+        <div class="kicker">Live Current Unix Timestamp (Seconds)</div>
+        <div class="epoch-num" id="liveUnix">0</div>
+        <div style="font-size:0.78rem; color:var(--text-muted);" id="liveIso">—</div>
+      </div>
+      <button type="button" class="tactile-btn fire-btn" id="copyLiveBtn" onclick="copyText('liveUnix', 'copyLiveBtn')">Copy Live Epoch</button>
+    </section>
+
+    <div class="workspace">
+      <!-- Left: Epoch to Human Date -->
+      <section class="card">
+        <div class="kicker">1. Unix Epoch &rarr; Human Date</div>
+        <input type="number" id="epochIn" placeholder="Enter Unix seconds or milliseconds..." oninput="decodeEpoch()" />
+        <button type="button" class="tactile-btn" onclick="useCurrentEpoch()">Use Current Timestamp</button>
+
+        <div class="out-row">
+          <div><span>ISO-8601 (UTC)</span><strong id="outIso">—</strong></div>
+          <button type="button" class="tactile-btn mini-btn" onclick="copyVal('outIso', this)">Copy</button>
+        </div>
+        <div class="out-row">
+          <div><span>UTC String</span><strong id="outUtc">—</strong></div>
+          <button type="button" class="tactile-btn mini-btn" onclick="copyVal('outUtc', this)">Copy</button>
+        </div>
+        <div class="out-row">
+          <div><span>Local Time</span><strong id="outLocal">—</strong></div>
+          <button type="button" class="tactile-btn mini-btn" onclick="copyVal('outLocal', this)">Copy</button>
+        </div>
+      </section>
+
+      <!-- Right: Human Date to Epoch -->
+      <section class="card">
+        <div class="kicker">2. Calendar Date &rarr; Unix Epoch</div>
+        <input type="datetime-local" id="dateIn" step="1" onchange="encodeDate()" />
+        <button type="button" class="tactile-btn" onclick="setNowPicker()">Set to Now</button>
+
+        <div class="out-row">
+          <div><span>Unix Seconds (10 digits)</span><strong id="outSec" style="color:var(--gold);">—</strong></div>
+          <button type="button" class="tactile-btn mini-btn" onclick="copyVal('outSec', this)">Copy</button>
+        </div>
+        <div class="out-row">
+          <div><span>Unix Milliseconds (13 digits)</span><strong id="outMs" style="color:var(--gold);">—</strong></div>
+          <button type="button" class="tactile-btn mini-btn" onclick="copyVal('outMs', this)">Copy</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function tickLive() {
+      const now = new Date();
+      document.getElementById('liveUnix').textContent = Math.floor(now.getTime() / 1000);
+      document.getElementById('liveIso').textContent = now.toISOString();
+    }
+    setInterval(tickLive, 1000);
+    tickLive();
+
+    function useCurrentEpoch() {
+      document.getElementById('epochIn').value = Math.floor(Date.now() / 1000);
+      decodeEpoch();
+    }
+
+    function decodeEpoch() {
+      const raw = document.getElementById('epochIn').value.trim();
+      if (!raw) {
+        document.getElementById('outIso').textContent = '—';
+        document.getElementById('outUtc').textContent = '—';
+        document.getElementById('outLocal').textContent = '—';
+        return;
+      }
+      const num = Number(raw);
+      const ms = Math.abs(num) < 1e11 ? num * 1000 : num;
+      const d = new Date(ms);
+      if (isNaN(d.getTime())) {
+        document.getElementById('outIso').textContent = 'Invalid Timestamp';
+        return;
+      }
+      document.getElementById('outIso').textContent = d.toISOString();
+      document.getElementById('outUtc').textContent = d.toUTCString();
+      document.getElementById('outLocal').textContent = d.toString();
+    }
+
+    function setNowPicker() {
+      const now = new Date();
+      const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
