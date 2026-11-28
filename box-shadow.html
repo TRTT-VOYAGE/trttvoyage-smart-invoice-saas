@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Ashes Glow &amp; CSS Box-Shadow Studio</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .glow-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slider-head strong { color: #fff; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ember);
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    input[type="color"] {
+      width: 64px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .stage {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      height: 250px;
+      display: grid;
+      place-items: center;
+    }
+
+    .target-box {
+      width: 150px;
+      height: 150px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #161826, #0b0c14);
+      border: 1px solid rgba(226, 184, 87, 0.45);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .css-out {
+      background: #06060b;
+      border: 1px solid var(--border-fire);
+      border-left: 3px solid var(--ember);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="glow-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ashes Glow &amp; Box-Shadow Studio</h1>
+          <span>TRTT VOYAGE • UI ELEVATION ENGINE</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="card">
+        <div class="kicker">Shadow Geometry Controls</div>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Horizontal Offset (X)</span><strong id="vX">0px</strong></div>
+          <input type="range" id="sX" min="-60" max="60" value="0" oninput="updateShadow()" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Vertical Offset (Y)</span><strong id="vY">12px</strong></div>
+          <input type="range" id="sY" min="-60" max="60" value="12" oninput="updateShadow()" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Blur Radius</span><strong id="vBlur">36px</strong></div>
+          <input type="range" id="sBlur" min="0" max="120" value="36" oninput="updateShadow()" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Spread Radius</span><strong id="vSpread">2px</strong></div>
+          <input type="range" id="sSpread" min="-30" max="40" value="2" oninput="updateShadow()" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Glow Opacity</span><strong id="vAlpha">0.55</strong></div>
+          <input type="range" id="sAlpha" min="0.05" max="1" step="0.05" value="0.55" oninput="updateShadow()" />
+        </div>
+
+        <div class="color-row">
+          <span style="font-size:0.82rem; color:var(--text-muted);">Glow / Shadow Color</span>
+          <input type="color" id="sColor" value="#ff5500" oninput="updateShadow()" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kicker">Live Elevation Preview</div>
+        <div class="stage">
+          <div class="target-box" id="targetBox">AFK GLOW</div>
+        </div>
+
+        <div class="kicker">Generated CSS Rule</div>
+        <div class="css-out" id="cssRule"></div>
+
+        <button type="button" class="tactile-btn fire-btn" id="copyBtn" onclick="copyRule()">Copy Box-Shadow CSS</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function hexToRgb(hex) {
+      const num = parseInt(hex.slice(1), 16);
+      return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+    }
+
+    function updateShadow() {
+      const x = document.getElementById('sX').value;
+      const y = document.getElementById('sY').value;
+      const blur = document.getElementById('sBlur').value;
+      const spread = document.getElementById('sSpread').value;
+      const alpha = document.getElementById('sAlpha').value;
+      const hex = document.getElementById('sColor').value;
+
+      document.getElementById('vX').textContent = x + 'px';
+      document.getElementById('vY').textContent = y + 'px';
+      document.getElementById('vBlur').textContent = blur + 'px';
+      document.getElementById('vSpread').textContent = spread + 'px';
+      document.getElementById('vAlpha').textContent = alpha;
+
+      const rgb = hexToRgb(hex);
+      const val = `${x}px ${y}px ${blur}px ${spread}px rgba(${rgb}, ${alpha})`;
+      document.getElementById('targetBox').style.boxShadow = val;
+      document.getElementById('cssRule').textContent = `box-shadow: ${val};`;
+    }
+
+    function copyRule() {
+      const rule = document.getElementById('cssRule').textContent;
+      navigator.clipboard.writeText(rule).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied CSS';
+        setTimeout(() => { btn.textContent = 'Copy Box-Shadow CSS'; }, 1500);
+      });
+    }
+
+    updateShadow();
+  </script>
+</body>
+</html>
