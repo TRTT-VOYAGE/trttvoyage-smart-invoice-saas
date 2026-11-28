@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Aspect Ratio &amp; Resolution Falcon</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .frame-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .tactile-btn.active {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.4), rgba(226, 184, 87, 0.18));
+      border-color: var(--ember);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.42);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-btn {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.74rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    input {
+      width: 100%;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 0.7rem 0.85rem;
+      color: #fff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .frame-stage {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .ratio-box {
+      border: 2px solid var(--ember);
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.2), rgba(226, 184, 87, 0.08));
+      box-shadow: 0 0 26px rgba(255, 85, 0, 0.3);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+
+    .css-out {
+      background: #06060b;
+      border: 1px solid var(--border-fire);
+      border-left: 3px solid var(--ember);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="frame-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M8 2v4M16 2v4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Aspect Ratio &amp; Resolution Falcon</h1>
+          <span>TRTT VOYAGE • MEDIA &amp; SCREEN GEOMETRY</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="card">
+        <div class="kicker">1. Standard Aspect Presets</div>
+        <div class="preset-strip" id="presetGroup">
+          <button type="button" class="tactile-btn mini-btn active" onclick="setRatio(16, 9, 1920, this)">16:9 HD</button>
+          <button type="button" class="tactile-btn mini-btn" onclick="setRatio(9, 16, 1080, this)">9:16 Reel</button>
+          <button type="button" class="tactile-btn mini-btn" onclick="setRatio(1, 1, 1080, this)">1:1 Square</button>
+          <button type="button" class="tactile-btn mini-btn" onclick="setRatio(4, 3, 1600, this)">4:3 Classic</button>
+          <button type="button" class="tactile-btn mini-btn" onclick="setRatio(21, 9, 2560, this)">21:9 Wide</button>
+        </div>
+
+        <div class="kicker">2. Ratio Components</div>
+        <div class="grid-2">
+          <div>
+            <label>Ratio Width (W)</label>
+            <input type="number" id="rW" value="16" min="1" oninput="fromWidth()" />
+          </div>
+          <div>
+            <label>Ratio Height (H)</label>
+            <input type="number" id="rH" value="9" min="1" oninput="fromWidth()" />
+          </div>
+        </div>
+
+        <div class="kicker">3. Target Pixel Dimensions</div>
+        <div class="grid-2">
+          <div>
+            <label>Pixel Width (px)</label>
+            <input type="number" id="pxW" value="1920" min="1" oninput="fromWidth()" />
+          </div>
+          <div>
+            <label>Pixel Height (px)</label>
+            <input type="number" id="pxH" value="1080" min="1" oninput="fromHeight()" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kicker">Live Proportion Visualizer</div>
+        <div class="frame-stage">
+          <div class="ratio-box" id="visualFrame" style="width:192px; height:108px;">16 : 9</div>
+        </div>
+
+        <div class="kicker">CSS Aspect-Ratio Property</div>
+        <div class="css-out" id="cssRule">aspect-ratio: 16 / 9;</div>
+
+        <button type="button" class="tactile-btn fire-btn" id="copyBtn" onclick="copyRule()">Copy CSS Aspect-Ratio</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    function setRatio(rw, rh, defaultW, btn) {
+      document.querySelectorAll('#presetGroup .tactile-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('rW').value = rw;
+      document.getElementById('rH').value = rh;
+      document.getElementById('pxW').value = defaultW;
+      fromWidth();
+    }
+
+    function updateVisuals(rw, rh, pw, ph) {
+      const div = gcd(rw, rh);
+      const simpW = Math.round(rw / div);
+      const simpH = Math.round(rh / div);
+
+      const frame = document.getElementById('visualFrame');
+      const maxBox = 185;
+      let boxW, boxH;
+      if (simpW >= simpH) {
+        boxW = maxBox;
+        boxH = Math.max(28, Math.round((maxBox * simpH) / simpW));
+      } else {
+        boxH = maxBox;
+        boxW = Math.max(28, Math.round((maxBox * simpW) / simpH));
+      }
+
+      frame.style.width = boxW + 'px';
+      frame.style.height = boxH + 'px';
+      frame.textContent = `${simpW} : ${simpH}`;
+
+      document.getElementById('cssRule').textContent = `aspect-ratio: ${simpW} / ${simpH}; /* ${pw}x${ph}px */`;
+    }
+
