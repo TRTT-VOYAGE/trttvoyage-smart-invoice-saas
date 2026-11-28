@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Sovereign CSS Gradient &amp; Palette Forge</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .palette-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .color-box {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hex-lbl {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--ember);
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .preview-canvas {
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      border: 1px solid var(--border-fire);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .css-box {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--ember);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="palette-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5"/>
+            <circle cx="17.5" cy="10.5" r=".5"/>
+            <circle cx="8.5" cy="7.5" r=".5"/>
+            <circle cx="6.5" cy="12.5" r=".5"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CSS Gradient &amp; Palette Forge</h1>
+          <span>TRTT VOYAGE • SOVEREIGN UI DESIGN ENGINE</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="card">
+        <div class="kicker">1. Color Stops</div>
+        <div class="picker-grid">
+          <div class="color-box">
+            <input type="color" id="c1" value="#ff5500" oninput="renderGradient()" />
+            <span class="hex-lbl" id="h1">#FF5500</span>
+          </div>
+          <div class="color-box">
+            <input type="color" id="c2" value="#e2b857" oninput="renderGradient()" />
+            <span class="hex-lbl" id="h2">#E2B857</span>
+          </div>
+          <div class="color-box">
+            <input type="color" id="c3" value="#09090f" oninput="renderGradient()" />
+            <span class="hex-lbl" id="h3">#09090F</span>
+          </div>
+        </div>
+
+        <div class="kicker">2. Gradient Angle</div>
+        <div class="slider-row">
+          <span style="font-size:0.82rem; color:var(--text-muted);">Angle: <strong id="angleVal" style="color:#fff;">135°</strong></span>
+          <input type="range" id="angleSlider" min="0" max="360" value="135" oninput="document.getElementById('angleVal').textContent=this.value+'°'; renderGradient();" />
+        </div>
+
+        <div class="kicker">3. Sovereign Presets</div>
+        <div class="preset-grid">
+          <button type="button" class="tactile-btn" onclick="applyPreset('#ff5500','#e2b857','#09090f',135)">Ashes Ember</button>
+          <button type="button" class="tactile-btn" onclick="applyPreset('#e2b857','#b45309','#050509',145)">Royal Gold</button>
+          <button type="button" class="tactile-btn" onclick="applyPreset('#38bdf8','#6366f1','#050509',120)">Falcon Cosmic</button>
+          <button type="button" class="tactile-btn" onclick="applyPreset('#10b981','#065f46','#050509',135)">Emerald Pulse</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kicker">Live Gradient Stage</div>
+        <div class="preview-canvas" id="gradPreview">ASHES FALL KING</div>
+
+        <div class="kicker">Production CSS Code</div>
+        <div class="css-box" id="cssOut"></div>
+
+        <button type="button" class="tactile-btn fire-btn" id="copyCssBtn" onclick="copyCss()">Copy CSS Rule</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function applyPreset(a, b, c, deg) {
+      document.getElementById('c1').value = a;
+      document.getElementById('c2').value = b;
+      document.getElementById('c3').value = c;
+      document.getElementById('angleSlider').value = deg;
+      document.getElementById('angleVal').textContent = deg + '°';
+      renderGradient();
+    }
+
+    function renderGradient() {
+      const c1 = document.getElementById('c1').value.toUpperCase();
+      const c2 = document.getElementById('c2').value.toUpperCase();
+      const c3 = document.getElementById('c3').value.toUpperCase();
+      const deg = document.getElementById('angleSlider').value;
+
+      document.getElementById('h1').textContent = c1;
+      document.getElementById('h2').textContent = c2;
+      document.getElementById('h3').textContent = c3;
+
+      const grad = `linear-gradient(${deg}deg, ${c1} 0%, ${c2} 50%, ${c3} 100%)`;
+      document.getElementById('gradPreview').style.background = grad;
+      document.getElementById('cssOut').textContent = `background: ${grad};`;
+    }
+
+    function copyCss() {
