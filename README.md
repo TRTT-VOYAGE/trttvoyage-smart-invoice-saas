@@ -24,6 +24,7 @@
 
 ## 🌐 Live Deployment
 - **Live App:** https://trtt-voyage.github.io/trttvoyage-ashes-fall-king/
+- https://trtt-voyage.github.io/trttvoyage-smart-invoice-saas/
 - **Command Center:** https://github.com/TRTT-VOYAGE/trttvoyage-ashes-fall-king
 
 ---
