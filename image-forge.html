@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Zero-Upload Image Compressor &amp; Converter</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0f1019;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.45);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #240c08 0%, #050509 60%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .sigil {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ember), var(--crimson));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 85, 0, 0.45);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.05em; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.08em; }
+
+    /* Ashes Tactile Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #181a28, #0d0e17);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(226, 184, 87, 0.18);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.96) translateY(1px);
+    }
+
+    .tactile-btn.active {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.35), rgba(226, 184, 87, 0.16));
+      border-color: var(--ember);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 85, 0, 0.35);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 180, 120, 0.4);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .drop-zone {
+      border: 2px dashed rgba(226, 184, 87, 0.38);
+      border-radius: 12px;
+      background: rgba(6, 6, 11, 0.8);
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--ember);
+      background: rgba(255, 85, 0, 0.08);
+    }
+
+    .drop-zone strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .drop-zone span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--ember);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .preview-stage {
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 0.75rem;
+    }
+
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      background: rgba(6, 6, 11, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-item strong {
+      font-size: 0.92rem;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="sigil">IMG</div>
+        <div>
+          <h1>Zero-Upload Image Forge</h1>
+          <span>TRTT VOYAGE • Private Client-Side Compressor</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Controls -->
+      <section class="card">
+        <div class="kicker">1. Select Local Image</div>
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+          <strong>Tap or Drop Image Here</strong>
+          <span>PNG, JPG, WebP — 100% processed inside your browser</span>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+
+        <div class="kicker">2. Output Format</div>
+        <div class="format-grid" id="fmtGroup">
+          <button type="button" class="tactile-btn active" data-fmt="image/webp" data-ext="webp" onclick="setFormat(this)">WebP</button>
+          <button type="button" class="tactile-btn" data-fmt="image/jpeg" data-ext="jpg" onclick="setFormat(this)">JPEG</button>
+          <button type="button" class="tactile-btn" data-fmt="image/png" data-ext="png" onclick="setFormat(this)">PNG</button>
+        </div>
+
+        <div class="kicker">3. Compression Quality &amp; Max Width</div>
+        <div class="slider-row">
+          <span style="font-size:0.82rem; color:var(--text-muted);">Quality: <strong id="qualVal" style="color:#fff;">82%</strong></span>
+          <input type="range" id="qualSlider" min="10" max="100" value="82" oninput="document.getElementById('qualVal').textContent=this.value+'%'; processImage();" />
+        </div>
+
+        <div>
+          <label style="display:block; font-size:0.74rem; color:var(--text-muted); margin-bottom:0.25rem;">Max Width in Pixels (Optional — leave blank for original)</label>
+          <input type="number" id="maxWidth" placeholder="e.g., 1200" min="50" max="8000" oninput="processImage()" />
+        </div>
+      </section>
+
+      <!-- Right Preview & Download -->
+      <section class="card">
+        <div class="kicker">Live Optimized Output</div>
+        <div class="preview-stage" id="previewStage">
+          <span style="font-size:0.84rem; color:var(--text-muted);">No image loaded yet</span>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span>Original</span>
+            <strong id="origSize">—</strong>
+          </div>
+          <div class="stat-item">
+            <span>Optimized</span>
+            <strong id="newSize">—</strong>
+          </div>
+          <div class="stat-item">
+            <span>Saved</span>
+            <strong id="savedPct" style="color:var(--emerald);">—</strong>
+          </div>
+        </div>
+
+        <a id="downloadBtn" class="tactile-btn fire-btn" style="pointer-events:none; opacity:0.5;">Download Optimized Image</a>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let loadedImg = null;
+    let origBytes = 0;
+    let origName = 'image';
+    let outMime = 'image/webp';
+    let outExt = 'webp';
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', e => {
+      if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
