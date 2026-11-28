@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧾 TRTT VOYAGE - Smart Invoice</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0a0a0a; color:white; padding:20px; }
+.top { text-align:center; padding:20px; }
+.top h1 { font-size:32px; color:#ffd700; }
+.top p { color:#aaa; margin-top:5px; }
+.top a { color:#ff6b00; text-decoration:none; font-weight:bold; }
+.box { max-width:800px; margin:20px auto; background:white; color:#111; border-radius:20px; padding:30px; border:3px solid #ff4500; }
+.row { display:flex; gap:15px; flex-wrap:wrap; }
+.row div { flex:1; min-width:200px; }
+label { font-size:13px; font-weight:bold; color:#666; }
+input, textarea, select { width:100%; padding:12px; margin:8px 0 15px; border:1px solid #ddd; border-radius:10px; font-size:15px; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th { background:#111; color:#ffd700; padding:12px; text-align:left; font-size:14px; }
+td { padding:8px; border-bottom:1px solid #eee; }
+td input { margin:0; padding:8px; }
+.total-box { text-align:right; margin-top:20px; font-size:18px; }
+.total-box b { font-size:28px; color:#ff4500; }
+.btn { display:inline-block; padding:14px 25px; border:none; border-radius:12px; font-weight:bold; cursor:pointer; font-size:16px; margin:5px; }
+.btn-add { background:#111; color:#ffd700; }
+.btn-print { background:linear-gradient(45deg,#ff0000,#ff6b00); color:white; }
+.btn-back { background:#eee; color:#111; }
+.footer { text-align:center; margin-top:20px; color:#888; }
+@media print { body { background:white; padding:0; } .top, .no-print { display:none !important; } .box { border:none; margin:0; max-width:100%; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>🔥🦅 #TRTT VOYAGE 🦅🔥</h1>
+<p>SMART INVOICE - 100% FREE | NO LOGIN</p>
+<a href="index.html">⬅ BACK TO DASHBOARD</a>
+</div>
+
+<div class="box" id="invoiceArea">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<h2 style="font-size:28px;">🧾 INVOICE</h2>
+<p style="color:#888;">TRTT VOYAGE - RISE FROM ASHES</p>
+</div>
+<div style="text-align:right;">
+<h3 style="color:#ff4500;">🔥🦅 TRTT VOYAGE</h3>
+<p style="font-size:13px; color:#888;">Sanluri, Italy</p>
+</div>
+</div>
+<hr style="margin:20px 0;">
+
+<div class="row">
+<div>
+<label>FROM (Your Name / Company)</label>
+<input id="fromName" placeholder="Taher Md. Abu - TRTT Voyage" value="Taher Md. Abu - TRTT Voyage">
+<label>Your Email</label>
+<input id="fromEmail" placeholder="hello@trttvoyage.com">
+</div>
+<div>
+<label>TO (Client Name)</label>
+<input id="toName" placeholder="Client Name">
+<label>Client Email</label>
+<input id="toEmail" placeholder="client@gmail.com">
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>Invoice Number</label>
+<input id="invNo" value="TRTT-001">
+</div>
+<div>
+<label>Date</label>
+<input type="date" id="invDate">
+</div>
+<div>
+<label>Currency</label>
+<select id="currency"><option>€ EUR</option><option>$ USD</option><option>£ GBP</option><option>৳ BDT</option></select>
+</div>
+</div>
+
+<table>
+<thead><tr><th>Item Description</th><th style="width:80px;">Qty</th><th style="width:120px;">Price</th><th style="width:120px;">Total</th><th class="no-print" style="width:40px;"></th></tr></thead>
+<tbody id="items">
+<tr><td><input placeholder="Web Design Service"></td><td><input type="number" value="1" class="qty" oninput="calc()"></td><td><input type="number" value="100" class="price" oninput="calc()"></td><td class="lineTotal">100</td><td class="no-print"><button onclick="this.parentElement.parentElement.remove();calc()">❌</button></td></tr>
+<tr><td><input placeholder="Logo Design"></td><td><input type="number" value="1" class="qty" oninput="calc()"></td><td><input type="number" value="50" class="price" oninput="calc()"></td><td class="lineTotal">50</td><td class="no-print"><button onclick="this.parentElement.parentElement.remove();calc()">❌</button></td></tr>
+</tbody>
+</table>
+
+<button class="btn btn-add no-print" onclick="addRow()">+ ADD ITEM 🔥</button>
+
+<div class="total-box">
+<p>Subtotal: <span id="subtotal">150</span></p>
+<p>VAT / Tax (0%): <span id="tax">0</span></p>
+<p style="margin-top:10px;">TOTAL: <b><span id="grandTotal">150</span> <span id="currLabel">€</span></b></p>
+</div>
+
+<label>Note / Payment Info</label>
+<textarea placeholder="Payment in 7 days. Thank you for your business! - TRTT VOYAGE"></textarea>
+<p style="text-align:center; margin-top:20px; color:#888; font-size:13px;">🔥🦅 #TRTT VOYAGE - I Rise From Ashes, I Fly Like Eagle 🦅🔥</p>
+</div>
+
+<div style="text-align:center;" class="no-print">
+<button class="btn btn-print" onclick="window.print()">🖨️ PRINT / SAVE PDF</button>
+<button class="btn btn-back" onclick="location.href='index.html'">⬅ DASHBOARD</button>
+</div>
+
+<div class="footer">🔥🦅 #TRTT VOYAGE #RISEFROMASHES 🦅🔥</div>
+
+<script>
+document.getElementById('invDate').valueAsDate = new Date();
+function calc(){
+let sub=0;
+document.querySelectorAll('#items tr').forEach(tr=>{
+let q = parseFloat(tr.querySelector('.qty').value)||0;
+let p = parseFloat(tr.querySelector('.price').value)||0;
+let t = q*p;
+tr.querySelector('.lineTotal').innerText = t.toFixed(2);
+sub+=t;
+});
+document.getElementById('subtotal').innerText = sub.toFixed(2);
+document.getElementById('grandTotal').innerText = sub.toFixed(2);
+let cur = document.getElementById('currency').value;
+document.getElementById('currLabel').innerText = cur.split(' ')[0];
+}
+function addRow(){
+let tr=document.createElement('tr');
+tr.innerHTML='<td><input placeholder="New Item"></td><td><input type="number" value="1" class="qty" oninput="calc()"></td><td><input type="number" value="0" class="price" oninput="calc()"></td><td class="lineTotal">0</td><td class="no-print"><button onclick="this.parentElement.parentElement.remove();calc()">❌</button></td>';
+document.getElementById('items').appendChild(tr);
+}
+calc();
+</script>
+</body>
+</html>
