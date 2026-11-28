@@ -171,8 +171,12 @@ function addItem(item={description:"",qty:1,price:0}){
  const total=document.createElement("td");total.className="amount line-total";total.textContent="€0.00";
  const removeCell=document.createElement("td");const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Remove";remove.setAttribute("aria-label","Remove item");remove.addEventListener("click",()=>{tr.remove();if(!$("itemsBody").children.length)addItem();calculate();});
  [description,qty,price].forEach(input=>input.addEventListener("input",calculate));
- const cells=[description,qty,price,total,removeCell];cells.forEach((node,i)=>{const td=i===3?node:document.createElement("td");if(i!==3)td.appendChild(node);tr.appendChild(td);});
- removeCell.appendChild(remove);$("itemsBody").appendChild(tr);calculate();
+ const descriptionCell=document.createElement("td");descriptionCell.appendChild(description);
+ const qtyCell=document.createElement("td");qtyCell.appendChild(qty);
+ const priceCell=document.createElement("td");priceCell.appendChild(price);
+ removeCell.appendChild(remove);
+ [descriptionCell,qtyCell,priceCell,total,removeCell].forEach(cell=>tr.appendChild(cell));
+ $("itemsBody").appendChild(tr);calculate();
 }
 function rows(){return Array.from($("itemsBody").querySelectorAll("tr")).map(tr=>({description:tr.children[0].querySelector("input").value.trim(),qty:safeNumber(tr.children[1].querySelector("input").value),price:safeNumber(tr.children[2].querySelector("input").value)}));}
 function calculate(){
