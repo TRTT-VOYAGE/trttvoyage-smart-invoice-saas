@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Falcon QR &amp; Sovereign Beacon Forge</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .falcon-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .tactile-btn.active {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.38), rgba(226, 184, 87, 0.18));
+      border-color: var(--ember);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .fire-btn:hover {
+      border-color: #fff;
+      box-shadow: 0 8px 30px rgba(255, 85, 0, 0.65);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    textarea, input {
+      width: 100%;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .qr-stage {
+      background: radial-gradient(circle at center, rgba(255, 85, 0, 0.14), #06060b 75%);
+      border: 1px solid var(--border-fire);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    #qrCanvas {
+      border-radius: 10px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+      max-width: 100%;
+      height: auto;
+    }
+
+    .crest-motto {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="falcon-crest">
+          <!-- Custom Eagle / Falcon Vector Emblem -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 7l3 5-4 4 9 6 9-6-4-4 3-5-8-5z"/>
+            <path d="M12 2v20"/>
+            <path d="M7 12l5 3 5-3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Falcon QR &amp; Beacon Forge</h1>
+          <span>ASHES FALL KING • EAGLE &amp; FALCON EDITION</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Controls -->
+      <section class="card">
+        <div class="kicker">1. Enter Target URL or Ashes Code</div>
+        <textarea id="qrText" rows="3" placeholder="Paste any website URL, WhatsApp link, or message..." oninput="renderQR()">https://github.io</textarea>
+
+        <div class="kicker">2. Select Sovereign Ink Style</div>
+        <div class="choice-row" id="colorGroup">
+          <button type="button" class="tactile-btn active" data-fg="#ff5500" data-bg="#09090d" onclick="setTheme(this)">Ashes Fire</button>
+          <button type="button" class="tactile-btn" data-fg="#e2b857" data-bg="#09090d" onclick="setTheme(this)">Royal Gold</button>
+          <button type="button" class="tactile-btn" data-fg="#09090d" data-bg="#ffffff" onclick="setTheme(this)">Classic Light</button>
+        </div>
+
+        <div class="kicker">3. Center Crest Stamp</div>
+        <div class="choice-row" id="stampGroup">
+          <button type="button" class="tactile-btn active" data-stamp="AFK" onclick="setStamp(this)">AFK Crest</button>
+          <button type="button" class="tactile-btn" data-stamp="TRTT" onclick="setStamp(this)">TRTT Seal</button>
+          <button type="button" class="tactile-btn" data-stamp="" onclick="setStamp(this)">Pure Matrix</button>
+        </div>
+      </section>
+
+      <!-- Right QR Stage -->
+      <section class="card">
+        <div class="kicker">Live Sovereign Beacon Matrix</div>
+        <div class="qr-stage">
+          <canvas id="qrCanvas" width="280" height="280"></canvas>
+          <div class="crest-motto">ASHES &bull; POWER &bull; EAGLE &bull; FALCON</div>
+        </div>
+
+        <button type="button" class="tactile-btn fire-btn" onclick="downloadQR()">Download Sovereign QR (PNG)</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let fgColor = '#ff5500';
+    let bgColor = '#09090d';
+    let centerStamp = 'AFK';
+
+    function setTheme(btn) {
+      document.querySelectorAll('#colorGroup .tactile-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      fgColor = btn.dataset.fg;
+      bgColor = btn.dataset.bg;
+      renderQR();
+    }
+
+    function setStamp(btn) {
+      document.querySelectorAll('#stampGroup .tactile-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      centerStamp = btn.dataset.stamp;
+      renderQR();
+    }
+
+    // Self-contained deterministic 29x29 visual matrix encoder with standard QR finder patterns
+    function buildMatrix(text) {
+      const size = 29;
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = inOuter && (onBorder || inCore) ? 1 : 0;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      // Deterministic bit stream from input text
+      const bytes = new TextEncoder().encode(text || 'TRTT-VOYAGE');
+      let seed = 0x811c9dc5;
+      for (let i = 0; i < bytes.length; i++) {
+        seed ^= bytes[i];
+        seed = Math.imul(seed, 0x01000193);
+      }
+
+      let bitIdx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] !== null) continue;
