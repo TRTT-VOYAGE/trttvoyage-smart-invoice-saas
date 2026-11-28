@@ -39,3 +39,10 @@
 ---
 
 **Forged by Taher Md. Abu (TRTT VOYAGE) × Gemini Node**
+
+
+## TRTT Voyage Invoice Studio (new version)
+
+The new `invoice-studio.html` is the primary product candidate. It supports invoice, quotation and receipt documents, EUR/USD/GBP/BDT formatting, line items, discount and VAT calculations, browser-local draft saving, and print-to-PDF through the browser. It has no server, account, payment processing or external runtime dependencies. Drafts remain in the current browser profile. Review legal invoice requirements for the country where you operate before issuing real tax documents. The legacy `invoice.html` remains in the repository as a historical version.
+
+Validation: `python scripts/validate_invoice_studio.py` and `python -m unittest discover -s tests -p "test_invoice_studio.py" -v`.
