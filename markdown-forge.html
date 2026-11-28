@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Live GitHub README &amp; Markdown Studio</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #b91c1c;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .forge-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.6rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Quick Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.7rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mini-btn {
+      padding: 0.42rem 0.7rem;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+
+    /* Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 410px;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+      color: #f8fafc;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Rendered Markdown Preview */
+    .md-preview {
+      min-height: 410px;
+      max-height: 520px;
+      overflow-y: auto;
+      background: #080910;
+      border: 1px solid var(--border-fire);
+      border-radius: 10px;
+      padding: 1.2rem;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .md-preview h1 { font-size: 1.55rem; color: #fff; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.4rem; margin: 0.6rem 0; }
+    .md-preview h2 { font-size: 1.25rem; color: var(--gold); margin: 0.85rem 0 0.4rem; }
+    .md-preview h3 { font-size: 1.05rem; color: #ff884d; margin: 0.7rem 0 0.3rem; }
+    .md-preview p { margin-bottom: 0.7rem; }
+    .md-preview ul { margin: 0.4rem 0 0.8rem 1.35rem; }
+    .md-preview li { margin-bottom: 0.25rem; }
+    .md-preview blockquote {
+      border-left: 3px solid var(--ember);
+      padding: 0.45rem 0.9rem;
+      background: rgba(255, 85, 0, 0.08);
+      color: var(--gold);
+      margin: 0.7rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .md-preview code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+    }
+    .md-preview pre {
+      background: #040408;
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.7rem 0;
+    }
+    .md-preview pre code { background: transparent; padding: 0; color: #f8fafc; }
+    .md-preview hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1rem 0; }
+    .md-preview a { color: var(--ember); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="forge-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <h1>GitHub Markdown &amp; README Studio</h1>
+          <span>TRTT VOYAGE • SOVEREIGN DOCS FORGE</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tool-pills">
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('# ')">H1 Title</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('## ')">H2 Section</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('**Bold Text**')">Bold</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('> Sovereign Quote\n')">Quote</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('- List Item\n')">Bullet</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('[Link Text](https://)')">Link</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('\n```\ncode here\n```\n')">Code Block</button>
+        <button type="button" class="tactile-btn mini-btn" onclick="insertSnippet('\n---\n')">Divider</button>
+      </div>
+      <div style="font-size:0.74rem; color:var(--gold); font-weight:700;" id="wordStats">0 Words &bull; 0 Chars</div>
+    </div>
+
+    <div class="workspace">
+      <section class="card">
+        <div class="card-head">
+          <span class="kicker">Markdown Source Editor</span>
+          <button type="button" class="tactile-btn mini-btn" onclick="clearEditor()">Clear</button>
+        </div>
+        <textarea id="mdInput" placeholder="Write your GitHub README.md or documentation here..." oninput="renderMarkdown()"></textarea>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="tactile-btn fire-btn" style="flex:1;" id="copyMdBtn" onclick="copyMarkdown()">Copy Markdown</button>
+          <button type="button" class="tactile-btn" onclick="downloadMd()">Download README.md</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="kicker">Live Rendered Preview</span>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Zero-Server Parser</span>
+        </div>
+        <div class="md-preview" id="mdPreview"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const inputEl = document.getElementById('mdInput');
+    const previewEl = document.getElementById('mdPreview');
+
+    // Restore saved draft if present
+    inputEl.value = localStorage.getItem('trtt_md_draft') || '';
+
+    function insertSnippet(snippet) {
+      const start = inputEl.selectionStart;
