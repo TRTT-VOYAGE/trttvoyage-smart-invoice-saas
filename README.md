@@ -23,7 +23,7 @@
 ---
 
 ## 🌐 Live Deployment
-- **Live App:** `https://github.io`
+- **Live App:** https://trtt-voyage.github.io/trttvoyage-ashes-fall-king/
 - **Command Center:** https://github.com/TRTT-VOYAGE/trttvoyage-ashes-fall-king
 
 ---
