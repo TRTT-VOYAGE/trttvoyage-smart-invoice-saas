@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRTT Sovereign Text &amp; Code Diff Shield</title>
+  <style>
+    :root {
+      --bg-void: #050509;
+      --bg-panel: #0e0f18;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-fire: rgba(255, 85, 0, 0.5);
+      --gold: #e2b857;
+      --ember: #ff5500;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2a0e08 0%, #050509 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .diff-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.28), rgba(226, 184, 87, 0.12));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 85, 0, 0.4);
+    }
+
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { font-size: 0.7rem; color: var(--gold); display: block; letter-spacing: 0.1em; }
+
+    /* Ashes Tactile Fire-Gold Buttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #191b2b, #0c0d16);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(226, 184, 87, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) translateY(2px);
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.5);
+    }
+
+    .fire-btn {
+      background: linear-gradient(135deg, var(--ember), #b83200);
+      border: 1px solid rgba(255, 190, 130, 0.45);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 850px) {
+      .inputs-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      background: #06060b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.9rem;
+      color: #f8fafc;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .action-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .stats-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .diff-output {
+      background: #06060b;
+      border: 1px solid var(--border-fire);
+      border-radius: 12px;
+      padding: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .diff-line {
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .line-add {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-left: 3px solid var(--emerald);
+    }
+
+    .line-del {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-left: 3px solid var(--crimson);
+    }
+
+    .line-same {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="diff-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e2b857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Text &amp; Code Diff Shield</h1>
+          <span>TRTT VOYAGE • LINE-BY-LINE COMPARISON ENGINE</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="index.html" class="tactile-btn">&larr; SaaS Hub</a>
+        <a href="https://github.io" class="tactile-btn">Ashes Fall King</a>
+      </div>
+    </header>
+
+    <div class="inputs-grid">
+      <section class="card">
+        <span class="kicker">Original Version (A)</span>
+        <textarea id="textA" placeholder="Paste original text or code here..."></textarea>
+      </section>
+      <section class="card">
+        <span class="kicker">Modified Version (B)</span>
+        <textarea id="textB" placeholder="Paste updated text or code here..."></textarea>
+      </section>
+    </div>
+
+    <div class="action-strip">
+      <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+        <button type="button" class="tactile-btn fire-btn" onclick="computeDiff()">Compare Versions</button>
+        <button type="button" class="tactile-btn" onclick="swapInputs()">&#8646; Swap A / B</button>
+        <button type="button" class="tactile-btn" onclick="clearAll()">Clear</button>
+      </div>
+      <div class="stats-pills">
+        <span class="pill" style="color:var(--emerald); border-color:rgba(16,185,129,0.4);" id="addCount">+0 Added</span>
+        <span class="pill" style="color:var(--crimson); border-color:rgba(239,68,68,0.4);" id="delCount">-0 Removed</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <span class="kicker">Line-by-Line Diff Inspection</span>
+      <div class="diff-output" id="diffOut">
+        <span style="color:var(--text-muted);">Paste two texts above and click "Compare Versions" to inspect differences...</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function computeDiff() {
+      const aLines = document.getElementById('textA').value.split(/\r?\n/);
+      const bLines = document.getElementById('textB').value.split(/\r?\n/);
+      const out = document.getElementById('diffOut');
+
+      const m = aLines.length, n = bLines.length;
+      const dp = Array.from({ length: m + 1 }, () => new Uint32Array(n + 1));
+
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (aLines[i] === bLines[j]) {
+            dp[i][j] = dp[i + 1][j + 1] + 1;
+          } else {
+            dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+      }
+
+      let i = 0, j = 0, added = 0, removed = 0;
+      const fragments = [];
+
+      while (i < m && j < n) {
+        if (aLines[i] === bLines[j]) {
+          fragments.push(`<div class="diff-line line-same">  ${esc(aLines[i])}</div>`);
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          fragments.push(`<div class="diff-line line-del">- ${esc(aLines[i])}</div>`);
+          removed++; i++;
+        } else {
+          fragments.push(`<div class="diff-line line-add">+ ${esc(bLines[j])}</div>`);
+          added++; j++;
+        }
+      }
+
+      while (i < m) {
+        fragments.push(`<div class="diff-line line-del">- ${esc(aLines[i])}</div>`);
+        removed++; i++;
+      }
+
+      while (j < n) {
+        fragments.push(`<div class="diff-line line-add">+ ${esc(bLines[j])}</div>`);
+        added++; j++;
+      }
+
+      out.innerHTML = fragments.join('') || '<span style="color:var(--text-muted);">No content to compare.</span>';
+      document.getElementById('addCount').textContent = `+${added} Added`;
+      document.getElementById('delCount').textContent = `-${removed} Removed`;
+    }
+
+    function swapInputs() {
+      const a = document.getElementById('textA');
+      const b = document.getElementById('textB');
+      const tmp = a.value;
+      a.value = b.value;
+      b.value = tmp;
+      computeDiff();
+    }
+
+    function clearAll() {
+      document.getElementById('textA').value = '';
+      document.getElementById('textB').value = '';
