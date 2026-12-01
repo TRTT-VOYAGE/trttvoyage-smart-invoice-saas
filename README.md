@@ -1,41 +1,44 @@
-# 🧾 TRTT Smart Invoice & Quote Studio
-**Browser-Based Invoice, Quotation & Receipt Generator — A TRTT VOYAGE Free SaaS Division**
+# TRTT Voyage Free Tools
 
-> *"Learn -> Imagine -> Build -> Share. Go take what you need, build your own ship!"*
+**A browser-based collection of independent tools for travel, business, development, design, and everyday productivity.**
+
+TRTT Voyage Free Tools brings together 29 standalone HTML tool pages and a lightweight launcher (index.html). The collection includes the Smart Invoice & Quote Studio, travel utilities, data converters, developer helpers, design tools, and productivity utilities.
+
+## Start here
+
+- Open [the tool launcher](index.html) to view the current featured application.
+- Browse the complete [tool catalogue](TOOLS-CATALOG.md) for all 29 standalone pages.
+- Explore the [source repository](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS).
+- Visit [TRTT Voyage](https://trttvoyage.com).
+
+## Featured application: Smart Invoice & Quote Studio
+
+The [Invoice & Quote Studio](invoice.html) supports invoice, quotation, and receipt document modes, with EUR, USD, BDT, and GBP formatting, line-item calculations, tax/VAT and discount fields, and print-oriented A4 output.
+
+This is one application in the collection, not the entire repository.
+
+## Collection principles
+
+- **Browser-first:** the tools are delivered as individual HTML pages.
+- **No account required by this repository:** there is no sign-in flow documented here.
+- **Inspect before sensitive use:** tools have different purposes and implementations. Do not assume every page has identical storage, network, privacy, or security behavior. Review the relevant page's source before entering confidential or financial information.
+- **Verify important results:** outputs are practical helpers, not a substitute for professional, legal, financial, or aviation advice.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| index.html | Tool launcher |
+| invoice.html | Invoice, quotation, and receipt studio |
+| TOOLS-CATALOG.md | Full catalogue of the 29 standalone tools |
+| .github/TRTT-SOVEREIGN-CORE.md | TRTT project governance principles |
+
+## Project identity
+
+**TRTT Voyage** — Explore Beyond. Discover Everything.
+
+Designed with ❤️ by TRTT Voyage.
 
 ---
 
-## ✨ Overview
-**TRTT Smart Invoice & Quote Studio** is a zero-server, single-file web application built from scratch for freelancers, agencies, and businesses to generate clean **Invoices, Quotations, and Receipts** directly in the browser.
-
-- **Zero Demo Bloat:** Opens completely clean with no fake pre-filled company or client records.
-- **Zero External Dependencies:** Built purely with semantic HTML5, modern CSS3, and vanilla JavaScript—no external frameworks, CDNs, or backend servers required.
-- **Privacy-First Local Storage:** Your issuer details (Company Name, Contact Info, and Currency) are saved only inside your own browser via `localStorage`.
-
----
-
-## 🚀 Core Features
-- **3-in-1 Document Modes:** Instantly switch between **INVOICE**, **QUOTATION**, and **RECEIPT**.
-- **Multi-Currency Support:** Native formatting for **EUR (€)**, **USD ($)**, **BDT (৳)**, and **GBP (£)**.
-- **Real-Time Math Engine:** Dynamic line-item calculation with customizable **Tax / VAT (%)** and **Discount** deductions.
-- **One-Click Clean PDF Export:** Dedicated `@media print` styling strips away the editor interface to output a crisp, A4-ready PDF document.
-
----
-
-## 🌐 Live Deployment
-- **Live App:** https://trtt-voyage.github.io/trttvoyage-ashes-fall-king/
-- https://trtt-voyage.github.io/trttvoyage-smart-invoice-saas/
-- **Command Center:** https://github.com/TRTT-VOYAGE/trttvoyage-ashes-fall-king
-
----
-
-## 🛡️ Fleet Alignment — TRTT VOYAGE
-> *"One Team. One Vision. One Journey."*
-
-* **🔥 Ashes Fall King** — Sovereign Cosmic Command Center
-* **🧾 Smart Invoice & Quote Studio** — Free Business SaaS Tool
-* **💎 Diamond King Master Franchise** — Learning & Ecosystem Hub
-
----
-
-**Forged by Taher Md. Abu (TRTT VOYAGE) × Gemini Node**
+*The catalogue describes the pages present in this repository. A listed page is not, by itself, a claim that the tool has been independently security-audited, legally validated, or verified as a live production service.*
