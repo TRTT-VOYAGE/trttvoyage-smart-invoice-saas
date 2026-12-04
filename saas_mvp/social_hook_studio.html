@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Post &amp; Hook Batch Studio — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 190px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Social Post &amp; Hook Batch Studio</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #5 · DR-TRTT-OPS-001 · Multi-Channel Hooks</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Topic &amp; Angle Setup</h2>
+        <label for="topicInput">Core Topic / Product</label>
+        <input id="topicInput" type="text" value="Live Demo Micro-SaaS Tools for Small Businesses">
+
+        <label for="audienceInput">Target Audience</label>
+        <input id="audienceInput" type="text" value="Founders, Agencies &amp; Travel Creators">
+
+        <label for="ctaLink">Demo / Article Link</label>
+        <input id="ctaLink" type="url" value="https://trttvoyage.com">
+
+        <label for="toneSelect">Tone</label>
+        <select id="toneSelect">
+          <option value="Practical &amp; Direct">Practical &amp; Direct</option>
+          <option value="Bold &amp; Outcome-Focused">Bold &amp; Outcome-Focused</option>
+          <option value="Educational Field Note">Educational Field Note</option>
+        </select>
+
+        <div class="btns">
+          <button type="button" id="makeBtn">Generate Batch</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Batch</button>
+          <button type="button" class="ghost" id="dlBtn">Download .TXT</button>
+        </div>
+        <div class="status" id="statusBar">Ready to generate hooks and posts.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Hooks &amp; Channel Drafts</h2>
+        <label for="batchOutput">Output</label>
+        <textarea id="batchOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const topicInput = document.getElementById("topicInput");
+      const audienceInput = document.getElementById("audienceInput");
+      const ctaLink = document.getElementById("ctaLink");
+      const toneSelect = document.getElementById("toneSelect");
+      const batchOutput = document.getElementById("batchOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function generateBatch() {
+        const topic = topicInput.value.trim() || "Your Solution";
+        const audience = audienceInput.value.trim() || "Clients";
+        const link = ctaLink.value.trim() || "https://trttvoyage.com";
+        const tone = toneSelect.value;
+
+        batchOutput.value = [
+          "HOOK VARIATIONS (" + tone + "):",
+          "1. Most " + audience + " waste hours on manual steps—here is how " + topic + " fixes it.",
+          "2. Stop pitching raw code; show a working demo of " + topic + " in 30 seconds.",
+          "3. What changes when " + audience + " switch to " + topic + "?",
+          "",
+          "LINKEDIN / POST DRAFT:",
+          topic + " built for " + audience + ".",
+          "Instead of explaining complex setup steps first, start with the outcome: faster execution, fewer manual mistakes, and clear client value.",
+          "See more here: " + link,
+          "",
+          "TELEGRAM / SHORT BROADCAST:",
+          "⚡ " + topic,
+          "For: " + audience,
+          "👉 " + link
+        ].join("\n");
+
+        statusBar.textContent = "Generated 3 hooks + LinkedIn + Telegram drafts.";
+      }
+
+      document.getElementById("makeBtn").addEventListener("click", generateBatch);
+      [topicInput, audienceInput, ctaLink, toneSelect]
+        .forEach((el) => el.addEventListener("input", generateBatch));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        batchOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied batch output to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([batchOutput.value + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_social_batch.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_social_batch.txt.";
+      });
+
+      generateBatch();
+    })();
+  </script>
+</body>
+</html>
