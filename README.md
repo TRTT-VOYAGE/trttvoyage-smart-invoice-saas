@@ -9,7 +9,7 @@ TRTT Voyage Free Tools brings together 29 standalone HTML tool pages and a light
 - Open [the tool launcher](index.html) to view the current featured application.
 - Browse the complete [tool catalogue](TOOLS-CATALOG.md) for all 29 standalone pages.
 - Explore the [source repository](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW).
-- Visit [TRTT Voyage](https://trttvoyage.com).
+- Visit [TRTT Voyage](https://www.trttvoyage.com).
 
 ## Featured application: Smart Invoice & Quote Studio
 
@@ -23,6 +23,18 @@ This is one application in the collection, not the entire repository.
 - **No account required by this repository:** there is no sign-in flow documented here.
 - **Inspect before sensitive use:** tools have different purposes and implementations. Do not assume every page has identical storage, network, privacy, or security behavior. Review the relevant page's source before entering confidential or financial information.
 - **Verify important results:** outputs are practical helpers, not a substitute for professional, legal, financial, or aviation advice.
+
+
+## DR-DK operating standard
+
+This repository is a TRTT-owned product collection under the **DR-DK SOVEREIGN AI OS 👑💎** governance model. Its HTML tools remain independently maintained products; the OS-AI layer coordinates planning, provenance, approvals, validation and release evidence rather than making every tool share one runtime or credential set.
+
+- Keep each tool's source, dependencies, data handling and feature status explicit.
+- Never describe a tool as secure, private, production-ready or independently audited without test evidence.
+- Use scoped feature branches and PRs; record checks and read back merged files.
+- Protect user-entered invoice, financial and personal data. Avoid transmitting data unless a page clearly discloses and requires it.
+- Promote a tool to a public showroom only after functionality, accessibility, privacy, security, responsive behavior and production URL are verified.
+- GitLab backup and Vercel/Cloudflare integrations must be verified for this repository separately; this README does not claim that they are configured.
 
 ## Repository map
 
