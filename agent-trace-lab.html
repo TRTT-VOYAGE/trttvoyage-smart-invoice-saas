@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11152D">
   <meta name="description" content="Local-first AI agent trace inspector for developers. Inspect JSON and JSONL runs, failures, latency, tokens and cost without uploading traces.">
-  <title>Agent Trace Lab — DR-DK SOVEREIGN AI OS</title>
+  <title>Agent Trace Lab — AI Builder Trace Inspector</title>
   <style>
     :root{color-scheme:dark;--bg:#11152D;--panel:#1A1F3B;--raised:#202644;--line:rgba(255,255,255,.14);--text:#fff;--muted:#C5C9D8;--pink:#E98BAF;--gold:#D6A542;--cyan:#67E8F9;--green:#86EFAC;--red:#FDA4AF}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,rgba(233,139,175,.15),transparent 40%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,7 +28,7 @@
   <header class="top"><div class="wrap"><a class="brand" href="index.html" style="text-decoration:none;color:inherit">DR-DK <span>👑💎</span> / BUILDER TOOLS</a></div></header>
   <main class="wrap">
     <section class="hero"><div class="eyebrow">AI builder infrastructure · local-first MVP</div><h1>Agent Trace Lab</h1><p>Understand what your AI agent actually did. Inspect JSON or JSONL traces, spot failed steps, review latency and token/cost fields, redact sensitive values, and export a cleaned evidence bundle.</p><div class="notice"><strong>Privacy boundary:</strong> parsing and analysis run in this browser tab. This page does not upload traces or call an AI API. Do not treat local processing as a security audit; inspect this page's source before using sensitive data.</div></section>
-    <section class="layout" aria-label="Trace inspection workspace">
+    <section class="layout" aria-label="AI agent trace inspection workspace">
       <section class="panel"><h2>1. Load a trace</h2><p class="muted small">Accepted input: JSON array, a single JSON event, or newline-delimited JSON (JSONL). Each row should represent one event/span.</p>
         <label for="trace-file">Choose a local file</label><input id="trace-file" type="file" accept=".json,.jsonl,.ndjson,application/json,text/plain">
         <label for="trace-input">Or paste trace data</label><textarea id="trace-input" spellcheck="false" aria-describedby="input-help" placeholder='{"trace_id":"demo-1","type":"tool","name":"search","status":"ok","duration_ms":120}'></textarea><p id="input-help" class="small">No data leaves this page. Large files may be limited by your device's available memory.</p>
