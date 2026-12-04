@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Fact-Check &amp; Claim Extractor — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>AI Fact-Check &amp; Claim Extractor</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">AI Companion SaaS #14 · DR-TRTT-OPS-001 · Pre-Publish Verification</div>
+      </div>
+      <span class="pill">AI UTILITY v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Paste AI Draft to Audit</h2>
+        <label for="draftInput">AI-Generated Text / Article / Proposal</label>
+        <textarea id="draftInput" style="min-height:175px;">In 2026, over 72% of small agencies reported saving 12 hours per week using browser automation tools. According to recent benchmarks at https://example.com/report, fixed-scope MVPs convert 3x faster than custom hourly quotes. Always verify local VAT rules in Germany and Australia before invoicing.</textarea>
+
+        <label for="strictLevel">Audit Sensitivity</label>
+        <select id="strictLevel">
+          <option value="all" selected>All Claims (Numbers, Dates, URLs &amp; Named Places/Rules)</option>
+          <option value="stats">Numbers, Percentages &amp; URLs Only</option>
+        </select>
+
+        <div class="btns">
+          <button type="button" id="scanBtn">Scan &amp; Extract Claims</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Audit</button>
+          <button type="button" class="ghost" id="dlBtn">Download .MD</button>
+        </div>
+        <div class="status" id="statusBar">Ready to audit AI output.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Verification Checklist</h2>
+        <label for="auditOutput">Claims &amp; Links Requiring Human Check</label>
+        <textarea id="auditOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const draftInput = document.getElementById("draftInput");
+      const strictLevel = document.getElementById("strictLevel");
+      const auditOutput = document.getElementById("auditOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function runAudit() {
+        const raw = draftInput.value.trim();
+        const mode = strictLevel.value;
+
+        if (!raw) {
+          auditOutput.value = "Paste AI-generated text on the left to extract verifiable claims.";
+          statusBar.textContent = "Waiting for input text.";
+          return;
+        }
+
+        const sentences = raw
+          .split(/(?<=[.!?])\s+|\r?\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const urlMatches = raw.match(/https?:\/\/[^\s)>"']+/g) || [];
+        const uniqueUrls = Array.from(new Set(urlMatches));
+
+        const flagged = sentences.filter((s) => {
+          const hasStatOrDate = /\b(\d+%|\$\d+|€\d+|£\d+|\d+x|\d{4}|\d+\s*(hours|days|weeks|months|years|million|billion))\b/i.test(s);
+          const hasUrl = /https?:\/\//i.test(s);
+          const hasRuleOrSource = /\b(according to|benchmark|study|report|law|tax|vat|regulation|compliance)\b/i.test(s);
+          if (mode === "stats") {
+            return hasStatOrDate || hasUrl;
+          }
+          return hasStatOrDate || hasUrl || hasRuleOrSource;
+        });
+
+        const claimLines = flagged.length
+          ? flagged.map((c, i) => (i + 1) + ". [ ] Verify claim: " + c).join("\n")
+          : "- [ ] No high-risk numerical or citation claims detected.";
+
+        const urlLines = uniqueUrls.length
+          ? uniqueUrls.map((u) => "- [ ] Check live link: " + u).join("\n")
+          : "- None found.";
+
+        auditOutput.value = [
+          "# AI Pre-Publish Fact-Check Audit",
+          "Sentences Scanned: " + sentences.length + " | Flagged for Review: " + flagged.length,
+          "",
+          "## Claims & Statistics to Verify",
+          claimLines,
+          "",
+          "## External URLs to Test",
+          urlLines
+        ].join("\n");
+
+        statusBar.textContent = "Flagged " + flagged.length + " claim(s) and " + uniqueUrls.length + " URL(s).";
+      }
+
+      document.getElementById("scanBtn").addEventListener("click", runAudit);
+      [draftInput, strictLevel].forEach((el) => el.addEventListener("input", runAudit));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        auditOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied verification checklist to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([auditOutput.value + "\n"], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_ai_fact_audit.md";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_ai_fact_audit.md.";
+      });
+
+      runAudit();
+    })();
+  </script>
+</body>
+</html>
