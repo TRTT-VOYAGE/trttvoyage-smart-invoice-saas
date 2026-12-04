@@ -3,6 +3,8 @@ name: Agent Trace Lab tests
 on:
   pull_request:
     paths:
+      - "saas/**"
+      - "tests/idea-catalog.test.mjs"
       - "agent-trace-lab.html"
       - "agent-trace-lab.mjs"
       - "tests/agent-trace-lab.test.mjs"
@@ -21,8 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run Agent Trace Lab unit tests
-        run: node --test tests/agent-trace-lab.test.mjs
+      - name: Run SaaS catalogue and Agent Trace Lab unit tests
+        run: node --test tests/idea-catalog.test.mjs tests/agent-trace-lab.test.mjs
+      - name: Check SaaS catalogue module syntax
+        run: node --check saas/idea-catalog.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

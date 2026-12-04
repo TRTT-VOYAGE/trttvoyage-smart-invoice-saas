@@ -1,0 +1,37 @@
+name: T-2 500 Tools SaaS validation
+
+on:
+  push:
+    branches: [main, "t2/**"]
+    paths:
+      - "500-TOOLS-LIST.md"
+      - "saas/**"
+      - "tests/idea-catalog.test.mjs"
+      - ".github/workflows/t2-500-tools-validation.yml"
+  pull_request:
+    paths:
+      - "500-TOOLS-LIST.md"
+      - "saas/**"
+      - "tests/idea-catalog.test.mjs"
+      - ".github/workflows/t2-500-tools-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue-and-module-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test source catalogue parser
+        run: node --test tests/idea-catalog.test.mjs tests/agent-trace-lab.test.mjs
+      - name: Check browser module syntax
+        run: node --check saas/idea-catalog.mjs
+      - name: Verify command center source boundaries
+        run: |
+          grep -q 'browser-local planning MVP' saas/500-tools-command-center.html
+          grep -q '500-TOOLS-LIST.md' saas/500-tools-command-center.html
