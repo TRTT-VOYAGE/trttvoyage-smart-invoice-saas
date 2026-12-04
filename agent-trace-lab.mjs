@@ -33,7 +33,7 @@ export function normalizeEvent(record, index = 0) {
   const timestamp = firstValue(record, ["timestamp", "start_time", "startTime", "created_at", "createdAt"]) ?? null;
   const failed = /error|fail|timeout|cancel|exception/i.test(status) || hasError;
   const toolEvent = /tool|function/i.test(type) || Boolean(record.tool_name || record.toolName || record.tool_call_id);
-  return { index, type, name, status, failed, duration, inputTokens, outputTokens, totalTokens, cost, traceId, runId, timestamp, raw: record };
+  return { index, type, name, status, failed, toolEvent, duration, inputTokens, outputTokens, totalTokens, cost, traceId, runId, timestamp, raw: record };
 }
 
 function extractRecords(parsed) {
