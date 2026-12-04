@@ -16,7 +16,7 @@ REQUIRED_RESOURCES = (
     "LICENSE",
     "FORKING.md",
 )
-MARKDOWN_LINK = re.compile(r"\\[[^\\]]+\\]\\(([^)]+)\\)")
+MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
 def audit_repository(root: Path) -> dict[str, list[str] | bool]:
