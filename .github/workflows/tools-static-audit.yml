@@ -1,0 +1,28 @@
+name: TRTT Tools Static Risk Inventory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "TOOLS-CATALOG.md"
+      - "scripts/audit_tools_static.py"
+      - ".github/workflows/tools-static-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "TOOLS-CATALOG.md"
+      - "scripts/audit_tools_static.py"
+      - ".github/workflows/tools-static-audit.yml"
+permissions:
+  contents: read
+jobs:
+  static-risk-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan all catalogue pages
+        run: python scripts/audit_tools_static.py
