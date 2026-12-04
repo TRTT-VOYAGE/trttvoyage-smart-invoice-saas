@@ -99,7 +99,7 @@ export function exportRecords(events, redact = true) {
   return events.map(event => redact ? redactValue(event.raw) : event.raw);
 }
 
-const $ = id => document.getElementById(id);
+if (typeof document !== "undefined") {\nconst $ = id => document.getElementById(id);
 let events = [];
 let lastSummary = null;
 
@@ -211,3 +211,4 @@ $("export-report").addEventListener("click", () => {
 });
 
 render();
+\n}\n
