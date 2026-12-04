@@ -1,0 +1,35 @@
+name: Repository Documentation Validation
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "FORKING.md"
+      - "CODE_OF_CONDUCT.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "LICENSE"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/repository-docs-validation.yml"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository resources
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run validator unit tests
+        run: python -m unittest discover -s tests -p "test_validate_repo_docs.py" -v
+      - name: Validate README resource links
+        run: python scripts/validate_repo_docs.py
