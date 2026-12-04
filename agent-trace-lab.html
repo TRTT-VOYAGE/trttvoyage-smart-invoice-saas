@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152D">
+  <meta name="description" content="Local-first AI agent trace inspector for developers. Inspect JSON and JSONL runs, failures, latency, tokens and cost without uploading traces.">
+  <title>Agent Trace Lab — DR-DK SOVEREIGN AI OS</title>
+  <style>
+    :root{color-scheme:dark;--bg:#11152D;--panel:#1A1F3B;--raised:#202644;--line:rgba(255,255,255,.14);--text:#fff;--muted:#C5C9D8;--pink:#E98BAF;--gold:#D6A542;--cyan:#67E8F9;--green:#86EFAC;--red:#FDA4AF}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,rgba(233,139,175,.15),transparent 40%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--cyan)}button,input,textarea{font:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #FFD700;outline-offset:3px}
+    .wrap{width:min(1180px,calc(100% - 28px));margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--gold)}
+    .hero{padding:42px 0 24px}.eyebrow{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:12px 0}.hero p{max-width:780px;color:var(--muted);font-size:1.02rem}
+    .notice{border:1px solid rgba(103,232,249,.3);background:rgba(103,232,249,.06);padding:12px 15px;border-radius:12px;color:#D8F9FC;font-size:.9rem}
+    .layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:16px;padding:18px 0 50px}.panel{background:rgba(26,31,59,.92);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{font-size:1.08rem;margin:0 0 12px}.muted{color:var(--muted)}label{display:block;font-weight:700;font-size:.86rem;margin:12px 0 6px}
+    textarea,input[type=file],input[type=search]{width:100%;border:1px solid var(--line);border-radius:10px;background:#121832;color:var(--text);padding:11px}textarea{min-height:220px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);padding:9px 13px;font-weight:750;cursor:pointer}.btn.primary{border-color:var(--gold);background:rgba(214,165,66,.15)}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.86rem;margin:12px 0}.check input{width:17px;height:17px;accent-color:var(--gold)}
+    .status{min-height:24px;margin-top:10px;color:var(--muted);font-size:.85rem}.status.error{color:var(--red)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.metric{background:#151B35;border:1px solid var(--line);border-radius:11px;padding:11px}.metric strong{display:block;font-size:1.25rem;color:var(--gold);overflow-wrap:anywhere}.metric span{color:var(--muted);font-size:.73rem}
+    .filter{margin-bottom:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:640px;font-size:.82rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);background:#151B35;position:sticky;top:0}td{color:#E8EAF2}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.72rem;background:rgba(134,239,172,.12);color:var(--green)}.pill.bad{background:rgba(253,164,175,.12);color:var(--red)}
+    .foot{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.84rem}.small{font-size:.78rem;color:var(--muted)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{width:calc(100% - 20px)}.panel{padding:13px}.actions .btn{flex:1}.hero{padding-top:30px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="index.html" style="text-decoration:none;color:inherit">DR-DK <span>👑💎</span> / BUILDER TOOLS</a></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="eyebrow">AI builder infrastructure · local-first MVP</div><h1>Agent Trace Lab</h1><p>Understand what your AI agent actually did. Inspect JSON or JSONL traces, spot failed steps, review latency and token/cost fields, redact sensitive values, and export a cleaned evidence bundle.</p><div class="notice"><strong>Privacy boundary:</strong> parsing and analysis run in this browser tab. This page does not upload traces or call an AI API. Do not treat local processing as a security audit; inspect this page's source before using sensitive data.</div></section>
+    <section class="layout" aria-label="Trace inspection workspace">
+      <section class="panel"><h2>1. Load a trace</h2><p class="muted small">Accepted input: JSON array, a single JSON event, or newline-delimited JSON (JSONL). Each row should represent one event/span.</p>
+        <label for="trace-file">Choose a local file</label><input id="trace-file" type="file" accept=".json,.jsonl,.ndjson,application/json,text/plain">
+        <label for="trace-input">Or paste trace data</label><textarea id="trace-input" spellcheck="false" aria-describedby="input-help" placeholder='{"trace_id":"demo-1","type":"tool","name":"search","status":"ok","duration_ms":120}'></textarea><p id="input-help" class="small">No data leaves this page. Large files may be limited by your device's available memory.</p>
+        <label class="check"><input id="redact-toggle" type="checkbox" checked> Redact likely secrets in exported data</label>
+        <div class="actions"><button class="btn primary" id="analyze-btn" type="button">Analyze trace</button><button class="btn" id="demo-btn" type="button">Load demo</button><button class="btn" id="clear-btn" type="button">Clear</button></div><p id="status" class="status" role="status" aria-live="polite">Ready. Load a trace or start with the demo.</p>
+      </section>
+      <section class="panel"><h2>2. Run overview</h2><div class="metrics" aria-live="polite">
+        <div class="metric"><strong id="m-events">—</strong><span>Events</span></div><div class="metric"><strong id="m-failures">—</strong><span>Failed / error</span></div><div class="metric"><strong id="m-duration">—</strong><span>Total duration</span></div><div class="metric"><strong id="m-tokens">—</strong><span>Tokens (when present)</span></div>
+        <div class="metric"><strong id="m-tools">—</strong><span>Tool events</span></div><div class="metric"><strong id="m-runs">—</strong><span>Distinct runs</span></div><div class="metric"><strong id="m-cost">—</strong><span>Reported cost</span></div><div class="metric"><strong id="m-avg">—</strong><span>Average event latency</span></div>
+      </div>
+      <label for="event-search">Filter events</label><input class="filter" id="event-search" type="search" placeholder="Search event, tool, status, trace or run…">
+      <div class="table-wrap"><table><thead><tr><th>Event</th><th>Name</th><th>Status</th><th>Duration</th><th>Tokens</th></tr></thead><tbody id="events-body"><tr><td colspan="5" class="muted">No trace loaded yet.</td></tr></tbody></table></div>
+      <div class="actions"><button class="btn" id="export-jsonl" type="button" disabled>Export cleaned JSONL</button><button class="btn" id="export-report" type="button" disabled>Export summary JSON</button></div><p class="small">Metrics are calculated only from fields found in your input. Missing cost/token/duration values are not estimated.</p></section>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap">TRTT Voyage · DR-DK SOVEREIGN AI OS 👑💎 · Agent Trace Lab MVP. Local-first inspection only; no hosted workspace, live SDK ingestion, agent replay or vendor certification is claimed.</div></footer>
+  <script type="module" src="agent-trace-lab.js"></script>
+</body>
+</html>
