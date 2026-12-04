@@ -4,12 +4,12 @@
 
 **A browser-based collection of independent tools for travel, business, development, design, and everyday productivity.**
 
-TRTT Voyage Free Tools brings together 29 standalone HTML tool pages and a lightweight launcher (index.html). The collection includes the Smart Invoice & Quote Studio, travel utilities, data converters, developer helpers, design tools, and productivity utilities.
+TRTT Voyage Free Tools brings together 30 standalone HTML tool pages and a lightweight launcher (index.html). The collection includes the Smart Invoice & Quote Studio, travel utilities, data converters, developer helpers, design tools, and productivity utilities.
 
 ## Start here
 
 - Open [the tool launcher](index.html) to view the current featured application.
-- Browse the complete [tool catalogue](TOOLS-CATALOG.md) for all 29 standalone pages.
+- Browse the complete [tool catalogue](TOOLS-CATALOG.md) for all 30 standalone pages.
 - Explore the [source repository](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW).
 - Visit [TRTT Voyage](https://www.trttvoyage.com).
 
@@ -44,7 +44,7 @@ This repository is a TRTT-owned product collection under the **DR-DK SOVEREIGN A
 |---|---|
 | index.html | Tool launcher |
 | invoice.html | Invoice, quotation, and receipt studio |
-| TOOLS-CATALOG.md | Full catalogue of the 29 standalone tools |
+| TOOLS-CATALOG.md | Full catalogue of the 30 standalone tools |
 | .github/TRTT-SOVEREIGN-CORE.md | TRTT project governance principles |
 
 ## Project identity

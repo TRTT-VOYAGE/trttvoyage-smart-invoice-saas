@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the TRTT Voyage 29-tool showroom against its catalogue."""
+"""Validate the TRTT Voyage 30-tool showroom against its catalogue."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -44,10 +44,10 @@ expected = set(re.findall(r"\]\(([^)]+\.html)\)", catalog))
 parser = Audit()
 parser.feed(page)
 actual = set(parser.links)
-if len(expected) != 29:
-    raise SystemExit(f"FAIL: catalogue contains {len(expected)} tool links, expected 29")
-if parser.cards != 29:
-    raise SystemExit(f"FAIL: showroom contains {parser.cards} tool cards, expected 29")
+if len(expected) != 30:
+    raise SystemExit(f"FAIL: catalogue contains {len(expected)} tool links, expected 30")
+if parser.cards != 30:
+    raise SystemExit(f"FAIL: showroom contains {parser.cards} tool cards, expected 30")
 if actual != expected:
     raise SystemExit(f"FAIL: showroom links differ from catalogue; missing={sorted(expected-actual)}, extra={sorted(actual-expected)}")
 missing_files = sorted(path for path in expected if not (ROOT / path).is_file())
@@ -63,4 +63,4 @@ if parser.external_scripts:
 for stale in ("Live • Tool 01", "Next in Forge", "2008 Legacy Chronometer", "Forged by Taher Md. Abu × Gemini"):
     if stale.lower() in page.lower():
         raise SystemExit(f"FAIL: stale or unsupported showroom claim remains: {stale}")
-print("PASS: 29 catalogue links, 29 cards, local pages, approved palette, accessible search, and no external scripts.")
+print("PASS: 30 catalogue links, 30 cards, local pages, approved palette, accessible search, and no external scripts.")

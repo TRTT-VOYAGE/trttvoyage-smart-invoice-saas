@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check JavaScript syntax in inline scripts across the 29 catalogue pages."""
+"""Check JavaScript syntax in inline scripts across the 30 catalogue pages."""
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
@@ -33,8 +33,8 @@ class ScriptCollector(HTMLParser):
             self.current = None
 
 paths = LINK_RE.findall(CATALOG.read_text(encoding="utf-8"))
-if len(paths) != 29 or len(set(paths)) != 29:
-    raise SystemExit(f"FAIL: expected 29 unique tool pages; found {len(paths)}")
+if len(paths) != 30 or len(set(paths)) != 30:
+    raise SystemExit(f"FAIL: expected 30 unique tool pages; found {len(paths)}")
 failures = []
 checked = 0
 for relative in paths:

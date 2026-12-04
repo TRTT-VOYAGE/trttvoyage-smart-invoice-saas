@@ -50,8 +50,8 @@ class MarkupAudit(HTMLParser):
 catalog = CATALOG.read_text(encoding="utf-8")
 entries = LINK_RE.findall(catalog)
 paths = [path for _, path in entries]
-if len(paths) != 29 or len(set(paths)) != 29:
-    raise SystemExit(f"FAIL: expected 29 unique catalogue pages, found {len(paths)} entries / {len(set(paths))} unique")
+if len(paths) != 30 or len(set(paths)) != 30:
+    raise SystemExit(f"FAIL: expected 30 unique catalogue pages, found {len(paths)} entries / {len(set(paths))} unique")
 
 hard_total = 0
 review_total = 0
