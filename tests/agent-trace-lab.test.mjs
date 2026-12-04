@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseTraceText, normalizeEvent, redactValue, summarizeTrace, exportRecords } from "../agent-trace-lab.js";
+import { parseTraceText, normalizeEvent, redactValue, summarizeTrace, exportRecords } from "../agent-trace-lab.mjs";
 
 test("parses a JSON array and normalizes common trace fields", () => {
   const events = parseTraceText(JSON.stringify([{type:"tool",tool_name:"search",status:"ok",duration_ms:25,input_tokens:4,output_tokens:6}]));
