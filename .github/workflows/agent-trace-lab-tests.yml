@@ -6,6 +6,7 @@ on:
       - "agent-trace-lab.html"
       - "agent-trace-lab.mjs"
       - "tests/agent-trace-lab.test.mjs"
+      - "scripts/validate_tool_pages.py"
       - ".github/workflows/agent-trace-lab-tests.yml"
   workflow_dispatch:
 
@@ -22,3 +23,8 @@ jobs:
           node-version: 22
       - name: Run Agent Trace Lab unit tests
         run: node --test tests/agent-trace-lab.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JavaScript syntax in all 30 catalogue pages
+        run: python scripts/validate_tool_pages.py
