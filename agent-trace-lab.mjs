@@ -212,4 +212,5 @@ $("export-report").addEventListener("click", () => {
 });
 
 render();
-\n}\n
+
+}
