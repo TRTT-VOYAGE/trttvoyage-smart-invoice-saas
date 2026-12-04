@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Demo &amp; Proposal Link Builder — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 210px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Client Demo &amp; Proposal Link Builder</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #8 · DR-TRTT-OPS-001 · Live Demo Pitch Generator</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Demo &amp; Prospect Setup</h2>
+        <label for="toolSelect">Select Built Tool</label>
+        <select id="toolSelect">
+          <option value="AI Blog-to-Social & Affiliate Engine (ai_content_engine.html)">AI Blog-to-Social &amp; Affiliate Engine</option>
+          <option value="Sovereign AI-OS Control Dashboard (sovereign_ai_os.html)">Sovereign AI-OS Control Dashboard</option>
+          <option value="Smart Travel Budget & Itinerary Planner (travel_budget_planner.html)">Smart Travel Budget &amp; Itinerary Planner</option>
+          <option value="Client Quote & Invoice Generator (quote_invoice_tool.html)">Client Quote &amp; Invoice Generator</option>
+          <option value="Social Post & Hook Batch Studio (social_hook_studio.html)">Social Post &amp; Hook Batch Studio</option>
+          <option value="Client Lead & Outreach Tracker (lead_outreach_tracker.html)">Client Lead &amp; Outreach Tracker</option>
+          <option value="SEO Meta & Schema Snippet Builder (seo_snippet_builder.html)">SEO Meta &amp; Schema Snippet Builder</option>
+        </select>
+
+        <label for="liveDemoUrl">Live Demo URL (GitHub Pages / Preview)</label>
+        <input id="liveDemoUrl" type="url" value="https://trttvoyage.com/saas_mvp/index.html">
+
+        <label for="prospectNiche">Client Niche / Business Type</label>
+        <input id="prospectNiche" type="text" value="Travel &amp; Lifestyle Publishers">
+
+        <label for="painPoint">Manual Bottleneck Solved</label>
+        <input id="painPoint" type="text" value="Reformatting articles, affiliate disclosures, and channel posts by hand">
+
+        <div class="btns">
+          <button type="button" id="buildPitchBtn">Build Demo Pitch</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Pitch</button>
+          <button type="button" class="ghost" id="dlBtn">Download .TXT</button>
+        </div>
+        <div class="status" id="statusBar">Demo proposal builder ready.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Ready-to-Send Client Pitch</h2>
+        <label for="pitchOutput">Outreach &amp; Demo Brief</label>
+        <textarea id="pitchOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toolSelect = document.getElementById("toolSelect");
+      const liveDemoUrl = document.getElementById("liveDemoUrl");
+      const prospectNiche = document.getElementById("prospectNiche");
+      const painPoint = document.getElementById("painPoint");
+      const pitchOutput = document.getElementById("pitchOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function buildPitch() {
+        const tool = toolSelect.value;
+        const demoUrl = liveDemoUrl.value.trim() || "https://trttvoyage.com/saas_mvp/index.html";
+        const niche = prospectNiche.value.trim() || "your team";
+        const pain = painPoint.value.trim() || "repetitive manual workflows";
+
+        pitchOutput.value = [
+          "Subject: Quick live demo for " + niche + " — " + tool.split(" (")[0],
+          "",
+          "Hi there,",
+          "I built a working browser demo (" + tool + ") tailored for " + niche + " to reduce time spent on " + pain + ".",
+          "",
+          "Instead of starting from scratch or digging through raw code, you can test the workflow directly here:",
+          "Live Demo: " + demoUrl,
+          "",
+          "If this fits your process, I can customize the fields, branding, and export rules for your team.",
+          "Would you like a tailored walkthrough this week?"
+        ].join("\n");
+
+        statusBar.textContent = "Built live-demo pitch for " + niche + ".";
+      }
+
+      document.getElementById("buildPitchBtn").addEventListener("click", buildPitch);
+      [toolSelect, liveDemoUrl, prospectNiche, painPoint]
+        .forEach((el) => el.addEventListener("input", buildPitch));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        pitchOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied pitch to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([pitchOutput.value + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_demo_pitch.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_demo_pitch.txt.";
+      });
+
+      buildPitch();
+    })();
+  </script>
+</body>
+</html>
