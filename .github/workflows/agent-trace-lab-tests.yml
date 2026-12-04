@@ -1,0 +1,24 @@
+name: Agent Trace Lab tests
+
+on:
+  pull_request:
+    paths:
+      - "agent-trace-lab.html"
+      - "agent-trace-lab.mjs"
+      - "tests/agent-trace-lab.test.mjs"
+      - ".github/workflows/agent-trace-lab-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Agent Trace Lab unit tests
+        run: node --test tests/agent-trace-lab.test.mjs
