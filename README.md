@@ -1,5 +1,7 @@
 # TRTT Voyage Free Tools
 
+![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-roadmap-F7DF1E?logo=javascript&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-roadmap-3178C6?logo=typescript&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-roadmap-1572B6?logo=css3&logoColor=white)
+
 **A browser-based collection of independent tools for travel, business, development, design, and everyday productivity.**
 
 TRTT Voyage Free Tools brings together 29 standalone HTML tool pages and a lightweight launcher (index.html). The collection includes the Smart Invoice & Quote Studio, travel utilities, data converters, developer helpers, design tools, and productivity utilities.
