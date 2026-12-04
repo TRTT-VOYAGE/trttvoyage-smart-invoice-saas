@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Scope &amp; Milestone Checklist Builder — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 215px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Client Scope &amp; Milestone Checklist Builder</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #10 · DR-TRTT-OPS-001 · Deliverable &amp; Handover Scope</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Project Scope Inputs</h2>
+        <label for="projName">Project / Build Name</label>
+        <input id="projName" type="text" value="Custom Browser Workflow &amp; Demo Suite">
+
+        <label for="timelineDays">Estimated Delivery Window</label>
+        <select id="timelineDays">
+          <option value="3-5 Business Days (Rapid MVP)">3-5 Business Days (Rapid MVP)</option>
+          <option value="1-2 Weeks (Standard Rollout)">1-2 Weeks (Standard Rollout)</option>
+          <option value="3-4 Weeks (Multi-Module Suite)">3-4 Weeks (Multi-Module Suite)</option>
+        </select>
+
+        <label for="tasksInput">Milestones / Deliverables (one per line)</label>
+        <textarea id="tasksInput" style="min-height:110px;">Confirm core fields, branding, and export format
+Deliver interactive browser demo for client review
+Apply requested adjustments and verify edge cases
+Provide clean files, usage notes, and handover check</textarea>
+
+        <label for="outOfScope">Out-of-Scope Guardrail (Optional)</label>
+        <input id="outOfScope" type="text" value="Extra third-party APIs or custom backend hosting beyond agreed scope">
+
+        <div class="btns">
+          <button type="button" id="buildScopeBtn">Build Scope Checklist</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Markdown</button>
+          <button type="button" class="ghost" id="dlBtn">Download .MD</button>
+        </div>
+        <div class="status" id="statusBar">Scope builder ready.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Deliverable Checklist Output</h2>
+        <label for="scopeOutput">Markdown Scope Brief</label>
+        <textarea id="scopeOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const projName = document.getElementById("projName");
+      const timelineDays = document.getElementById("timelineDays");
+      const tasksInput = document.getElementById("tasksInput");
+      const outOfScope = document.getElementById("outOfScope");
+      const scopeOutput = document.getElementById("scopeOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function buildScope() {
+        const name = projName.value.trim() || "Client Project";
+        const timeline = timelineDays.value;
+        const tasks = tasksInput.value
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        const guard = outOfScope.value.trim();
+
+        const checklist = tasks.length
+          ? tasks.map((t, i) => (i + 1) + ". [ ] " + t).join("\n")
+          : "1. [ ] Core deliverable and client sign-off";
+
+        const lines = [
+          "# Scope & Milestones: " + name,
+          "Target Timeline: " + timeline,
+          "",
+          "## Deliverables Checklist",
+          checklist
+        ];
+
+        if (guard) {
+          lines.push("", "## Out of Scope (Change Request Required)", "- " + guard);
+        }
+
+        scopeOutput.value = lines.join("\n");
+        statusBar.textContent = "Generated " + tasks.length + " milestone items.";
+      }
+
+      document.getElementById("buildScopeBtn").addEventListener("click", buildScope);
+      [projName, timelineDays, tasksInput, outOfScope]
+        .forEach((el) => el.addEventListener("input", buildScope));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        scopeOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied scope checklist to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([scopeOutput.value + "\n"], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_scope_checklist.md";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_scope_checklist.md.";
+      });
+
+      buildScope();
+    })();
+  </script>
+</body>
+</html>
