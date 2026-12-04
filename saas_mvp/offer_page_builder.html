@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page &amp; Offer Copy Builder — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 215px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Landing Page &amp; Offer Copy Builder</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #9 · DR-TRTT-OPS-001 · Client Offer &amp; Hero Section</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Offer &amp; Positioning Input</h2>
+        <label for="offerName">Product / Package Name</label>
+        <input id="offerName" type="text" value="Sovereign Content &amp; Demo Workflow">
+
+        <label for="buyerType">Target Buyer</label>
+        <input id="buyerType" type="text" value="Independent Publishers, Agencies &amp; Travel Brands">
+
+        <label for="outcomeText">Primary Outcome</label>
+        <input id="outcomeText" type="text" value="Turn raw notes into formatted drafts, disclosures, and live demos in minutes">
+
+        <label for="pricingModel">Pricing &amp; Delivery Model</label>
+        <select id="pricingModel">
+          <option value="Fixed-Scope Setup + Optional Monthly Support">Fixed-Scope Setup + Optional Monthly Support</option>
+          <option value="Monthly SaaS Subscription (Starter / Pro)">Monthly SaaS Subscription (Starter / Pro)</option>
+          <option value="Custom Pilot + Milestone Handover">Custom Pilot + Milestone Handover</option>
+        </select>
+
+        <label for="ctaText">Call-to-Action Label &amp; Target</label>
+        <input id="ctaText" type="text" value="Try the Live Demo — https://trttvoyage.com/saas_mvp/index.html">
+
+        <div class="btns">
+          <button type="button" id="buildOfferBtn">Build Offer Section</button>
+          <button type="button" class="ghost" id="copyBtn">Copy HTML</button>
+          <button type="button" class="ghost" id="dlBtn">Download .HTML</button>
+        </div>
+        <div class="status" id="statusBar">Offer builder ready.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Ready-to-Embed Offer HTML</h2>
+        <label for="offerOutput">Generated Section</label>
+        <textarea id="offerOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const offerName = document.getElementById("offerName");
+      const buyerType = document.getElementById("buyerType");
+      const outcomeText = document.getElementById("outcomeText");
+      const pricingModel = document.getElementById("pricingModel");
+      const ctaText = document.getElementById("ctaText");
+      const offerOutput = document.getElementById("offerOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildOffer() {
+        const name = offerName.value.trim() || "Micro-SaaS Solution";
+        const buyer = buyerType.value.trim() || "Businesses";
+        const outcome = outcomeText.value.trim() || "Faster workflows with fewer manual steps";
+        const pricing = pricingModel.value;
+        const rawCta = ctaText.value.trim() || "Request Live Demo — https://trttvoyage.com";
+        const parts = rawCta.split("—");
+        const btnLabel = (parts[0] || "Open Live Demo").trim();
+        const btnUrl = (parts[1] || "https://trttvoyage.com").trim();
+
+        offerOutput.value = [
+          "<section class=\"trtt-offer-card\">",
+          "  <h2>" + esc(name) + "</h2>",
+          "  <p><strong>Built for:</strong> " + esc(buyer) + "</p>",
+          "  <p><strong>Key Outcome:</strong> " + esc(outcome) + "</p>",
+          "  <p><strong>Engagement Model:</strong> " + esc(pricing) + "</p>",
+          "  <p><a href=\"" + esc(btnUrl) + "\" target=\"_blank\" rel=\"noopener\">" + esc(btnLabel) + "</a></p>",
+          "</section>"
+        ].join("\n");
+
+        statusBar.textContent = "Generated offer block for " + buyer + ".";
+      }
+
+      document.getElementById("buildOfferBtn").addEventListener("click", buildOffer);
+      [offerName, buyerType, outcomeText, pricingModel, ctaText]
+        .forEach((el) => el.addEventListener("input", buildOffer));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        offerOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied offer HTML to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([offerOutput.value + "\n"], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_offer_section.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_offer_section.html.";
+      });
+
+      buildOffer();
+    })();
+  </script>
+</body>
+</html>
