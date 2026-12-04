@@ -1,0 +1,31 @@
+name: TRTT Tool Page Syntax Validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "TOOLS-CATALOG.md"
+      - "scripts/validate_tool_pages.py"
+      - ".github/workflows/tool-syntax-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "TOOLS-CATALOG.md"
+      - "scripts/validate_tool_pages.py"
+      - ".github/workflows/tool-syntax-validation.yml"
+permissions:
+  contents: read
+jobs:
+  tool-page-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate inline JavaScript in all catalogue pages
+        run: python scripts/validate_tool_pages.py
