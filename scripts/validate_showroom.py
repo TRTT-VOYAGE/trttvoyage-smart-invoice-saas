@@ -13,6 +13,7 @@ class Audit(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cards = 0
+        self.card_depth = 0
         self.links = []
         self.external_scripts = []
         self.has_search = False
@@ -22,7 +23,8 @@ class Audit(HTMLParser):
         classes = attrs.get("class", "").split()
         if tag == "article" and "tool-card" in classes:
             self.cards += 1
-        if tag == "a":
+            self.card_depth += 1
+        if tag == "a" and self.card_depth > 0:
             href = attrs.get("href", "")
             if href.endswith(".html") and not href.startswith(("http://", "https://", "/")):
                 self.links.append(href)
@@ -32,6 +34,9 @@ class Audit(HTMLParser):
             self.has_search = True
         if attrs.get("aria-live") == "polite":
             self.has_live_count = True
+    def handle_endtag(self, tag):
+        if tag == "article" and self.card_depth > 0:
+            self.card_depth -= 1
 
 catalog = CATALOG.read_text(encoding="utf-8")
 page = PAGE.read_text(encoding="utf-8")
