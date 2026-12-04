@@ -1,378 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRTT VOYAGE | Sovereign Free SaaS Suite</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152D">
+  <meta name="description" content="TRTT Voyage collection of 29 standalone browser-based tools for business, travel, development, design and productivity.">
+  <title>TRTT Voyage — Tools &amp; SaaS Showroom</title>
   <style>
     :root {
-      --bg-void: #06060a;
-      --bg-card: #10111a;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-fire: rgba(255, 85, 0, 0.45);
-      --gold: #e2b857;
-      --ember: #ff5500;
-      --crimson: #dc2626;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      color-scheme: dark;
+      --dk-midnight: #11152D;
+      --dk-pink: #E98BAF;
+      --dk-rose: #B77991;
+      --dk-gold: #D6A542;
+      --dk-white: #FFFFFF;
+      --dk-cyan: #67E8F9;
+      --dk-diamond: #FFD700;
+      --surface: #1A1F3B;
+      --surface-raised: #202644;
+      --line: rgba(255,255,255,.13);
+      --muted: #C5C9D8;
+      --max-width: 1180px;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at 50% 0%, #240c07 0%, #06060a 55%);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
       min-height: 100vh;
-      padding: 1.25rem;
-      line-height: 1.5;
+      background: radial-gradient(ellipse at 50% -12%, rgba(233,139,175,.18), transparent 42%), var(--dk-midnight);
+      color: var(--dk-white);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--dk-diamond);
+      outline-offset: 3px;
     }
-
-    /* Top Navigation */
+    .skip-link {
+      position: absolute; left: 12px; top: -64px; z-index: 20;
+      padding: 10px 14px; border-radius: 9px;
+      background: var(--dk-diamond); color: var(--dk-midnight); font-weight: 800;
+    }
+    .skip-link:focus { top: 12px; }
+    .shell { width: min(var(--max-width), calc(100% - 32px)); margin: 0 auto; }
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .crest {
+      width:48px; height:48px; display:grid; place-items:center;
+      border:1px solid var(--dk-gold); border-radius:14px;
+      background:linear-gradient(145deg, rgba(233,139,175,.22), rgba(214,165,66,.12));
+      color:var(--dk-diamond); font-weight:900; letter-spacing:-.08em;
     }
-
-    .emblem {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--ember), var(--crimson));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.85rem;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(255, 85, 0, 0.45);
+    .brand-name { margin:0; font-size:1rem; letter-spacing:.12em; text-transform:uppercase; }
+    .brand-subtitle { display:block; margin-top:2px; color:var(--dk-pink); font-size:.72rem; letter-spacing:.1em; }
+    .top-link { color:var(--dk-cyan); font-weight:700; text-decoration:none; }
+    .hero { padding: clamp(42px,8vw,82px) 0 34px; }
+    .eyebrow { color:var(--dk-gold); font-size:.76rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { max-width:850px; margin:12px 0; font:800 clamp(2.2rem,6vw,4.4rem)/1.06 Georgia,serif; letter-spacing:-.04em; }
+    .hero p { max-width:720px; margin:0; color:var(--muted); font-size:1.05rem; }
+    .hero-stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+    .stat { border:1px solid var(--line); background:rgba(255,255,255,.035); border-radius:999px; padding:7px 13px; color:var(--muted); font-size:.82rem; }
+    .stat strong { color:var(--dk-white); }
+    .catalogue { padding:18px 0 64px; }
+    .catalogue-head { display:flex; align-items:end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:18px; }
+    .catalogue-head h2 { margin:0; font-size:1.35rem; }
+    .result-count { color:var(--muted); font-size:.86rem; }
+    .controls { display:grid; gap:14px; margin-bottom:20px; }
+    .search-row { display:flex; gap:10px; }
+    .search-input {
+      width:100%; min-width:0; border:1px solid var(--line); border-radius:12px;
+      background:var(--surface); color:var(--dk-white); padding:13px 15px; font:inherit;
     }
-
-    .brand-text h1 {
-      font-size: 1.05rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .clear-button {
+      border:1px solid var(--line); border-radius:12px; background:var(--surface-raised);
+      color:var(--dk-white); padding:0 16px; font:inherit; font-weight:700; cursor:pointer;
     }
-
-    .brand-text span {
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
+    .filter-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-chip {
+      border:1px solid var(--line); border-radius:999px; background:transparent;
+      color:var(--muted); padding:8px 12px; font:inherit; font-size:.82rem; cursor:pointer;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 0.55rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    /* Hero & Live 2008 Legacy Chronometer */
-    .hero-forge {
-      background: linear-gradient(145deg, rgba(255, 85, 0, 0.12), rgba(16, 17, 26, 0.95));
-      border: 1px solid var(--border-fire);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-
-    .hero-forge h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
-      font-weight: 800;
-      margin-bottom: 0.6rem;
-      background: linear-gradient(90deg, #ffffff, #e2b857, #ff6a00);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-forge p {
-      max-width: 620px;
-      margin: 0 auto 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .chrono-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 600px) {
-      .chrono-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .chrono-box {
-      background: rgba(6, 6, 10, 0.85);
-      border: 1px solid rgba(226, 184, 87, 0.25);
-      border-radius: 10px;
-      padding: 0.85rem 0.5rem;
-    }
-
-    .chrono-val {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chrono-lbl {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
-
-    /* Tools Grid */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.5rem;
-    }
-
-    .section-head h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-    }
-
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.15rem;
-    }
-
+    .filter-chip span { margin-left:5px; color:var(--dk-gold); font-weight:800; }
+    .filter-chip.is-active { border-color:var(--dk-pink); background:rgba(233,139,175,.12); color:var(--dk-white); }
+    .tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
     .tool-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.1rem;
-      transition: all 0.25s ease;
+      display:flex; flex-direction:column; justify-content:space-between; gap:20px;
+      min-height:225px; padding:20px; border:1px solid var(--line); border-radius:17px;
+      background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:0 12px 34px rgba(0,0,0,.14);
     }
-
-    .tool-card:hover {
-      border-color: var(--ember);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(255, 85, 0, 0.15);
+    .tool-card[hidden] { display:none; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .tool-number { color:var(--dk-gold); font:800 .85rem/1 ui-monospace,monospace; }
+    .source-status { color:var(--dk-cyan); font-size:.68rem; font-weight:700; letter-spacing:.04em; }
+    .category-label { margin:12px 0 4px; color:var(--dk-rose); font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .tool-card h3 { margin:0; font-size:1.08rem; line-height:1.3; }
+    .tool-description { margin:9px 0 0; color:var(--muted); font-size:.9rem; }
+    .launch-link {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border:1px solid rgba(214,165,66,.55); border-radius:10px;
+      padding:10px 12px; color:var(--dk-white); font-size:.88rem; font-weight:800;
+      text-decoration:none; transition:background .15s ease,border-color .15s ease;
     }
-
-    .tool-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 700;
-      color: #34d399;
-      margin-bottom: 0.45rem;
+    .launch-link:hover { background:rgba(214,165,66,.12); border-color:var(--dk-gold); }
+    .launch-link span { color:var(--dk-diamond); }
+    .empty-state { padding:30px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); text-align:center; }
+    .trust-note {
+      margin-top:26px; padding:16px 18px; border-left:3px solid var(--dk-gold);
+      border-radius:0 12px 12px 0; background:rgba(214,165,66,.07); color:var(--muted); font-size:.86rem;
     }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
+    footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:.84rem; }
+    footer strong { color:var(--dk-pink); }
+    @media(max-width:900px) { .tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:580px) {
+      .shell { width:min(var(--max-width),calc(100% - 22px)); }
+      .tools-grid { grid-template-columns:1fr; }
+      .tool-card { min-height:190px; }
+      .search-row { flex-direction:column; }
+      .clear-button { min-height:44px; }
     }
-
-    .tool-card h4 {
-      font-size: 1.15rem;
-      margin-bottom: 0.4rem;
-      color: #fff;
-    }
-
-    .tool-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .launch-btn {
-      display: block;
-      text-align: center;
-      background: linear-gradient(135deg, var(--ember), #c23800);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.7rem 1rem;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: opacity 0.2s ease;
-    }
-
-    .launch-btn:hover {
-      opacity: 0.92;
-    }
-
-    .slot-card {
-      border-style: dashed;
-      border-color: rgba(255, 255, 255, 0.15);
-      background: rgba(16, 17, 26, 0.45);
-    }
-
-    footer {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    footer strong {
-      color: var(--gold);
-    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
   </style>
 </head>
 <body>
-
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="emblem">TRTT</div>
-        <div class="brand-text">
-          <h1>Sovereign SaaS Suite</h1>
-          <span>Forged from Ashes • Zero-Server Tools</span>
-        </div>
-      </div>
-      <div class="nav-links">
-        <a href="https://github.io" class="nav-btn">&larr; Ashes Fall King</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="nav-btn">Source Code</a>
-      </div>
-    </header>
-
-    <section class="hero-forge">
-      <div class="hero-tag">Forged in Fire Since November 2008</div>
-      <h2>Endurance Turns Ashes Into Empire.</h2>
-      <p>
-        Real-time chronometer tracking an unbroken journey of creation since November 2008—powering 100% free, zero-dependency tools for builders worldwide.
-      </p>
-
-      <div class="chrono-grid">
-        <div class="chrono-box">
-          <div class="chrono-val" id="c-years">18</div>
-          <div class="chrono-lbl">Years</div>
-        </div>
-        <div class="chrono-box">
-          <div class="chrono-val" id="c-days">0</div>
-          <div class="chrono-lbl">Days</div>
-        </div>
-        <div class="chrono-box">
-          <div class="chrono-val" id="c-hours">0</div>
-          <div class="chrono-lbl">Hours</div>
-        </div>
-        <div class="chrono-box">
-          <div class="chrono-val" id="c-secs">0</div>
-          <div class="chrono-lbl">Seconds</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <h3>Active SaaS Applications</h3>
-      <span style="font-size:0.75rem; color:var(--text-muted);">100% Free • Browser Native</span>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="TRTT Voyage tools home">
+        <span class="crest" aria-hidden="true">TR</span>
+        <span><span class="brand-name">TRTT Voyage</span><span class="brand-subtitle">DR-DK SOVEREIGN AI OS 👑💎</span></span>
+      </a>
+      <a class="top-link" href="https://trttvoyage.com/">Official TRTT Voyage ↗</a>
     </div>
-
-    <section class="tools-grid">
-      <!-- Tool 01 -->
-      <article class="tool-card">
-        <div>
-          <div class="tool-status"><span class="pulse"></span> Live • Tool 01</div>
-          <h4>Smart Invoice &amp; Quote Studio</h4>
-          <p>
-            Create clean Invoices, Quotations, and Receipts in EUR, USD, BDT, or GBP with real-time tax math and one-click A4 PDF export. Zero demo bloat.
-          </p>
-        </div>
-        <a href="invoice.html" class="launch-btn">Launch Studio &rarr;</a>
-      </article>
-
-      <!-- Next Expansion Slot -->
-      <article class="tool-card slot-card">
-        <div>
-          <div class="tool-status" style="color:var(--gold);">Next in Forge • Tool 02</div>
-          <h4>Ready for Next Deployment</h4>
-          <p>
-            Modular architecture ready for the next zero-server utility—QR &amp; Bio-Link Forge, EU Flight Claim Calculator, or Encryption Vault.
-          </p>
-        </div>
-        <div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:0.5rem; border:1px solid var(--border-subtle); border-radius:8px;">
-          Awaiting Next Blueprint
-        </div>
-      </article>
+  </header>
+  <main id="main-content" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Tools &amp; SaaS showroom</div>
+      <h1 id="page-title">Useful tools. Clear purpose. Honest status.</h1>
+      <p>Explore the TRTT Voyage collection of 29 standalone browser-based tools across business, travel, development, design and productivity. Open a tool page directly from this catalogue.</p>
+      <div class="hero-stats">
+        <span class="stat"><strong>29</strong> standalone tool pages</span>
+        <span class="stat"><strong>5</strong> tool categories</span>
+        <span class="stat">Browser-first collection</span>
+      </div>
     </section>
-
-    <footer>
-      <strong>ONE TEAM. ONE VISION. ONE JOURNEY.</strong><br/>
-      TRTT VOYAGE Sovereign Ecosystem • Forged by Taher Md. Abu &times; Gemini
-    </footer>
-  </div>
-
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-head">
+        <h2 id="catalogue-title">Browse the tools</h2>
+        <p class="result-count" id="result-count" aria-live="polite">Showing 29 of 29 tools</p>
+      </div>
+      <div class="controls">
+        <div class="search-row">
+          <label class="sr-only" for="tool-search">Search tools</label>
+          <input class="search-input" id="tool-search" type="search" placeholder="Search by tool name or purpose…" autocomplete="off">
+          <button class="clear-button" id="clear-search" type="button">Clear</button>
+        </div>
+        <div class="filter-list" role="group" aria-label="Filter tools by category">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All tools <span>29</span></button>
+<button class="filter-chip" type="button" data-filter="Business and finance" aria-pressed="false">Business and finance <span>4</span></button>
+<button class="filter-chip" type="button" data-filter="Travel and aviation" aria-pressed="false">Travel and aviation <span>4</span></button>
+<button class="filter-chip" type="button" data-filter="Developer and data utilities" aria-pressed="false">Developer and data utilities <span>9</span></button>
+<button class="filter-chip" type="button" data-filter="Design, web, and content" aria-pressed="false">Design, web, and content <span>8</span></button>
+<button class="filter-chip" type="button" data-filter="Productivity and creative tools" aria-pressed="false">Productivity and creative tools <span>3</span></button>
+<button class="filter-chip" type="button" data-filter="Security-related utility" aria-pressed="false">Security-related utility <span>1</span></button>
+        </div>
+      </div>
+      <div class="tools-grid" id="tools-grid">
+        <article class="tool-card" data-category="Business and finance" data-search="smart invoice &amp; quote studio create invoices, quotations, and receipts business and finance">
+  <div class="card-top"><span class="tool-number">01</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Business and finance</p><h3>Smart Invoice &amp; Quote Studio</h3><p class="tool-description">Create invoices, quotations, and receipts</p></div>
+  <a class="launch-link" href="invoice.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Business and finance" data-search="margin, markup &amp; vat studio margin, markup, and vat calculations business and finance">
+  <div class="card-top"><span class="tool-number">02</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Business and finance</p><h3>Margin, Markup &amp; VAT Studio</h3><p class="tool-description">Margin, markup, and VAT calculations</p></div>
+  <a class="launch-link" href="calc-sovereign.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Business and finance" data-search="loan &amp; emi amortization studio loan and installment calculations business and finance">
+  <div class="card-top"><span class="tool-number">03</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Business and finance</p><h3>Loan &amp; EMI Amortization Studio</h3><p class="tool-description">Loan and installment calculations</p></div>
+  <a class="launch-link" href="loan-sovereign.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Business and finance" data-search="iban &amp; swift checksum shield iban and swift-related checks business and finance">
+  <div class="card-top"><span class="tool-number">04</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Business and finance</p><h3>IBAN &amp; SWIFT Checksum Shield</h3><p class="tool-description">IBAN and SWIFT-related checks</p></div>
+  <a class="launch-link" href="iban-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Travel and aviation" data-search="5g travel esim radar travel esim and data information utility travel and aviation">
+  <div class="card-top"><span class="tool-number">05</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Travel and aviation</p><h3>5G Travel eSIM Radar</h3><p class="tool-description">Travel eSIM and data information utility</p></div>
+  <a class="launch-link" href="esim-radar.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Travel and aviation" data-search="eu261 flight compensation studio flight compensation information utility travel and aviation">
+  <div class="card-top"><span class="tool-number">06</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Travel and aviation</p><h3>EU261 Flight Compensation Studio</h3><p class="tool-description">Flight compensation information utility</p></div>
+  <a class="launch-link" href="flight-claim.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Travel and aviation" data-search="aviation &amp; global unit falcon unit conversion utility with an aviation focus travel and aviation">
+  <div class="card-top"><span class="tool-number">07</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Travel and aviation</p><h3>Aviation &amp; Global Unit Falcon</h3><p class="tool-description">Unit conversion utility with an aviation focus</p></div>
+  <a class="launch-link" href="unit-falcon.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Travel and aviation" data-search="global aviation &amp; time pulse aviation and timezone utility travel and aviation">
+  <div class="card-top"><span class="tool-number">08</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Travel and aviation</p><h3>Global Aviation &amp; Time Pulse</h3><p class="tool-description">Aviation and timezone utility</p></div>
+  <a class="launch-link" href="world-pulse.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="base64 &amp; url encoder shield base64 and url encoding utility developer and data utilities">
+  <div class="card-top"><span class="tool-number">09</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>Base64 &amp; URL Encoder Shield</h3><p class="tool-description">Base64 and URL encoding utility</p></div>
+  <a class="launch-link" href="base64-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="csv ↔ json data studio csv and json conversion developer and data utilities">
+  <div class="card-top"><span class="tool-number">10</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>CSV ↔ JSON Data Studio</h3><p class="tool-description">CSV and JSON conversion</p></div>
+  <a class="launch-link" href="csv-json.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="text &amp; code diff shield compare text or code developer and data utilities">
+  <div class="card-top"><span class="tool-number">11</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>Text &amp; Code Diff Shield</h3><p class="tool-description">Compare text or code</p></div>
+  <a class="launch-link" href="diff-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="json formatter &amp; data shield format and inspect json developer and data utilities">
+  <div class="card-top"><span class="tool-number">12</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>JSON Formatter &amp; Data Shield</h3><p class="tool-description">Format and inspect JSON</p></div>
+  <a class="launch-link" href="json-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="github markdown &amp; readme studio markdown and readme authoring utility developer and data utilities">
+  <div class="card-top"><span class="tool-number">13</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>GitHub Markdown &amp; README Studio</h3><p class="tool-description">Markdown and README authoring utility</p></div>
+  <a class="launch-link" href="markdown-forge.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="regex tester &amp; pattern shield test regular-expression patterns developer and data utilities">
+  <div class="card-top"><span class="tool-number">14</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>Regex Tester &amp; Pattern Shield</h3><p class="tool-description">Test regular-expression patterns</p></div>
+  <a class="launch-link" href="regex-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="unix epoch &amp; timestamp falcon timestamp conversion developer and data utilities">
+  <div class="card-top"><span class="tool-number">15</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>Unix Epoch &amp; Timestamp Falcon</h3><p class="tool-description">Timestamp conversion</p></div>
+  <a class="launch-link" href="timestamp-falcon.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="uuid v4 &amp; token forge generate uuid v4 values developer and data utilities">
+  <div class="card-top"><span class="tool-number">16</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>UUID v4 &amp; Token Forge</h3><p class="tool-description">Generate UUID v4 values</p></div>
+  <a class="launch-link" href="uuid-forge.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Developer and data utilities" data-search="css px ↔ rem responsive studio convert css pixel and rem values developer and data utilities">
+  <div class="card-top"><span class="tool-number">17</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Developer and data utilities</p><h3>CSS PX ↔ REM Responsive Studio</h3><p class="tool-description">Convert CSS pixel and rem values</p></div>
+  <a class="launch-link" href="px-rem.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="aspect ratio &amp; resolution falcon aspect-ratio and resolution calculations design, web, and content">
+  <div class="card-top"><span class="tool-number">18</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>Aspect Ratio &amp; Resolution Falcon</h3><p class="tool-description">Aspect-ratio and resolution calculations</p></div>
+  <a class="launch-link" href="aspect-falcon.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="css box-shadow studio create css box-shadow values design, web, and content">
+  <div class="card-top"><span class="tool-number">19</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>CSS Box-Shadow Studio</h3><p class="tool-description">Create CSS box-shadow values</p></div>
+  <a class="launch-link" href="box-shadow.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="css gradient &amp; palette forge build css gradients and palettes design, web, and content">
+  <div class="card-top"><span class="tool-number">20</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>CSS Gradient &amp; Palette Forge</h3><p class="tool-description">Build CSS gradients and palettes</p></div>
+  <a class="launch-link" href="color-forge.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="zero-upload image forge image compression and conversion utility design, web, and content">
+  <div class="card-top"><span class="tool-number">21</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>Zero-Upload Image Forge</h3><p class="tool-description">Image compression and conversion utility</p></div>
+  <a class="launch-link" href="image-forge.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="qr &amp; beacon forge qr-code and beacon utility design, web, and content">
+  <div class="card-top"><span class="tool-number">22</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>QR &amp; Beacon Forge</h3><p class="tool-description">QR-code and beacon utility</p></div>
+  <a class="launch-link" href="qr-falcon.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="seo &amp; opengraph shield seo and opengraph metadata helper design, web, and content">
+  <div class="card-top"><span class="tool-number">23</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>SEO &amp; OpenGraph Shield</h3><p class="tool-description">SEO and OpenGraph metadata helper</p></div>
+  <a class="launch-link" href="seo-shield.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="utm campaign &amp; link falcon build campaign-tagged links design, web, and content">
+  <div class="card-top"><span class="tool-number">24</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>UTM Campaign &amp; Link Falcon</h3><p class="tool-description">Build campaign-tagged links</p></div>
+  <a class="launch-link" href="utm-falcon.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Design, web, and content" data-search="text, case &amp; seo slug radar text analysis, case conversion, and slug helper design, web, and content">
+  <div class="card-top"><span class="tool-number">25</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Design, web, and content</p><h3>Text, Case &amp; SEO Slug Radar</h3><p class="tool-description">Text analysis, case conversion, and slug helper</p></div>
+  <a class="launch-link" href="word-radar.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Productivity and creative tools" data-search="date duration &amp; chronometer date and duration calculations productivity and creative tools">
+  <div class="card-top"><span class="tool-number">26</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Productivity and creative tools</p><h3>Date Duration &amp; Chronometer</h3><p class="tool-description">Date and duration calculations</p></div>
+  <a class="launch-link" href="age-chrono.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Productivity and creative tools" data-search="ashes anthem &amp; iconic forge creative anthem and identity utility productivity and creative tools">
+  <div class="card-top"><span class="tool-number">27</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Productivity and creative tools</p><h3>Ashes Anthem &amp; Iconic Forge</h3><p class="tool-description">Creative anthem and identity utility</p></div>
+  <a class="launch-link" href="ashes-anthem.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Productivity and creative tools" data-search="ashes deep-work focus timer focus timer productivity and creative tools">
+  <div class="card-top"><span class="tool-number">28</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Productivity and creative tools</p><h3>Ashes Deep-Work Focus Timer</h3><p class="tool-description">Focus timer</p></div>
+  <a class="launch-link" href="pomodoro-forge.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+<article class="tool-card" data-category="Security-related utility" data-search="sovereign crypto &amp; password vault cryptography and password-related utility security-related utility">
+  <div class="card-top"><span class="tool-number">29</span><span class="source-status">Source page available</span></div>
+  <div><p class="category-label">Security-related utility</p><h3>Sovereign Crypto &amp; Password Vault</h3><p class="tool-description">Cryptography and password-related utility</p></div>
+  <a class="launch-link" href="vault.html">Open tool <span aria-hidden="true">→</span></a>
+</article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No tools match this search. Try another word or category.</p>
+      <p class="trust-note"><strong>Use responsibly:</strong> these links open the source pages in this collection. The catalogue does not certify every tool's security, legal accuracy, network behavior or production availability. Review the relevant page before entering confidential, financial or personal information, and independently verify important results.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <strong>ONE TEAM. ONE VISION. ONE JOURNEY.</strong><br>
+      ABU TAHER — Founder &nbsp;·&nbsp; DIAMOND KING — AI Collaborator<br>
+      TRTT Voyage · DR-DK SOVEREIGN AI OS 👑💎
+    </div>
+  </footer>
   <script>
-    // Live Real-Time Counter from November 1, 2008
-    const originDate = new Date('2008-11-01T00:00:00Z');
-
-    function updateChronometer() {
-      const now = new Date();
-      let years = now.getUTCFullYear() - originDate.getUTCFullYear();
-      const anniversaryThisYear = new Date(Date.UTC(now.getUTCFullYear(), 10, 1, 0, 0, 0));
-
-      if (now < anniversaryThisYear) {
-        years--;
+    (function () {
+      "use strict";
+      const search = document.getElementById("tool-search");
+      const clear = document.getElementById("clear-search");
+      const cards = Array.from(document.querySelectorAll(".tool-card"));
+      const buttons = Array.from(document.querySelectorAll(".filter-chip"));
+      const count = document.getElementById("result-count");
+      const empty = document.getElementById("empty-state");
+      let activeFilter = "all";
+      function applyFilters() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(function (card) {
+          const categoryMatches = activeFilter === "all" || card.dataset.category === activeFilter;
+          const queryMatches = !query || card.dataset.search.indexOf(query) !== -1;
+          const show = categoryMatches && queryMatches;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        count.textContent = "Showing " + visible + " of " + cards.length + " tools";
+        empty.hidden = visible !== 0;
       }
-
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          activeFilter = button.dataset.filter;
+          buttons.forEach(function (candidate) {
+            const selected = candidate === button;
+            candidate.classList.toggle("is-active", selected);
+            candidate.setAttribute("aria-pressed", selected ? "true" : "false");
+          });
+          applyFilters();
+        });
+      });
+      search.addEventListener("input", applyFilters);
+      clear.addEventListener("click", function () {
+        search.value = "";
+        activeFilter = "all";
+        buttons.forEach(function (button) {
+          const selected = button.dataset.filter === "all";
+          button.classList.toggle("is-active", selected);
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        applyFilters();
+        search.focus();
+      });
+      applyFilters();
+    }());
+  </script>
+</body>
+</html>
