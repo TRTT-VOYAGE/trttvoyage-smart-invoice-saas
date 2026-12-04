@@ -54,3 +54,27 @@ Designed with ❤️ by TRTT Voyage.
 ---
 
 *The catalogue describes the pages present in this repository. A listed page is not, by itself, a claim that the tool has been independently security-audited, legally validated, or verified as a live production service.*
+
+## About this repository
+
+TRTT Voyage Free Tools is a collection of standalone browser-based utilities for travel, business, development, design and productivity. Each tool remains an independently reviewable page with its own data-handling and feature boundaries.
+
+## Forkable, multi-repository architecture
+
+**One governed repository can coordinate a fleet of repositories.** The long-term DR-DK architecture targets up to 1,000 registered repositories through reusable workflows, repository-specific permissions, policy gates, tests and audit records. This is a roadmap target—not a verified one-click capability. A fork alone grants no cross-repository access. Each repository must be registered, authorized and tested independently.
+
+See [FORKING.md](FORKING.md) for the safe onboarding model.
+
+## Resources
+
+- [README](README.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Support](SUPPORT.md)
+- [License](LICENSE)
+- [Tool Catalogue](TOOLS-CATALOG.md)
+
+## Language and implementation policy
+
+Keep each standalone tool simple and browser-first. Use HTML for document structure, CSS for presentation, JavaScript/TypeScript for interaction, Python for build or validation tooling, and JSON for data/configuration where those languages solve real needs. Do not add filler code to manipulate GitHub language statistics. Test each addition and document browser support and data handling.
