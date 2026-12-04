@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Quote &amp; Invoice Generator — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 190px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Client Quote &amp; Invoice Generator</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #4 · DR-TRTT-OPS-001 · Fast Client Proposals</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Project &amp; Billing Details</h2>
+        <label for="docType">Document Type</label>
+        <select id="docType">
+          <option value="PROJECT QUOTE">Project Quote</option>
+          <option value="CLIENT INVOICE">Client Invoice</option>
+        </select>
+
+        <label for="clientName">Client / Company Name</label>
+        <input id="clientName" type="text" value="Nordic Travel &amp; Gear Studio">
+
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="EUR" selected>EUR (€)</option>
+          <option value="USD">USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+        </select>
+
+        <label for="taxRate">Tax / VAT (%)</label>
+        <input id="taxRate" type="number" min="0" max="50" step="0.5" value="0">
+
+        <label for="itemsInput">Deliverables (Format: Item Name | Amount per line)</label>
+        <textarea id="itemsInput" style="min-height:105px;">Custom Micro-SaaS MVP Setup | 450
+Landing Demo &amp; Workflow Integration | 250
+Documentation &amp; Handover Support | 150</textarea>
+
+        <div class="btns">
+          <button type="button" id="genBtn">Generate Document</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Text</button>
+          <button type="button" class="ghost" id="dlBtn">Download .TXT</button>
+        </div>
+        <div class="status" id="statusMsg">Ready to calculate quote or invoice.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Formatted Proposal / Invoice</h2>
+        <label for="docOutput">Output</label>
+        <textarea id="docOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const docType = document.getElementById("docType");
+      const clientName = document.getElementById("clientName");
+      const currency = document.getElementById("currency");
+      const taxRate = document.getElementById("taxRate");
+      const itemsInput = document.getElementById("itemsInput");
+      const docOutput = document.getElementById("docOutput");
+      const statusMsg = document.getElementById("statusMsg");
+
+      function money(val, curr) {
+        return Number(val).toFixed(2) + " " + curr;
+      }
+
+      function generateDoc() {
+        const type = docType.value;
+        const client = clientName.value.trim() || "Valued Client";
+        const curr = currency.value;
+        const taxPct = Math.max(0, parseFloat(taxRate.value) || 0);
+
+        const rows = itemsInput.value
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const parts = line.split("|");
+            const label = (parts[0] || "Service Item").trim();
+            const amt = Math.max(0, parseFloat((parts[1] || "0").trim()) || 0);
+            return { label, amt };
+          });
+
+        const subtotal = rows.reduce((sum, r) => sum + r.amt, 0);
+        const taxAmt = subtotal * (taxPct / 100);
+        const total = subtotal + taxAmt;
+
+        const linesText = rows.length
+          ? rows.map((r, i) => (i + 1) + ". " + r.label + " — " + money(r.amt, curr)).join("\n")
+          : "1. Custom Software Scope — " + money(0, curr);
+
+        docOutput.value = [
+          "=== " + type + " ===",
+          "Client: " + client,
+          "Currency: " + curr,
+          "",
+          "Scope & Line Items:",
+          linesText,
+          "",
+          "Subtotal: " + money(subtotal, curr),
+          "Tax (" + taxPct + "%): " + money(taxAmt, curr),
+          "Total Due: " + money(total, curr),
+          "",
+          "Terms: 50% upfront to start, 50% upon live demo & handover."
+        ].join("\n");
+
+        statusMsg.textContent = type + " generated (" + rows.length + " items).";
+      }
+
+      document.getElementById("genBtn").addEventListener("click", generateDoc);
+      [docType, clientName, currency, taxRate, itemsInput]
+        .forEach((el) => el.addEventListener("input", generateDoc));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        docOutput.select();
+        document.execCommand("copy");
+        statusMsg.textContent = "Copied document to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([docOutput.value + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_quote_invoice.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusMsg.textContent = "Downloaded trtt_quote_invoice.txt.";
+      });
+
+      generateDoc();
+    })();
+  </script>
+</body>
+</html>
