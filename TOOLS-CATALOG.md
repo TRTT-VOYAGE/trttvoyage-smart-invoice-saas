@@ -24,6 +24,7 @@ This catalogue reflects the standalone HTML pages present in this repository. Ea
 
 | Tool | Purpose |
 |---|---|
+| [Agent Trace Lab](agent-trace-lab.html) | Inspect AI-agent JSON/JSONL traces, failures, latency, token/cost fields, redact likely secrets, and export a cleaned trace locally |
 | [Base64 & URL Encoder Shield](base64-shield.html) | Base64 and URL encoding utility |
 | [CSV ↔ JSON Data Studio](csv-json.html) | CSV and JSON conversion |
 | [Text & Code Diff Shield](diff-shield.html) | Compare text or code |
