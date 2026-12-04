@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Lead &amp; Outreach Tracker — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 195px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Client Lead &amp; Outreach Tracker</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #6 · DR-TRTT-OPS-001 · High-Value Client Pipeline</div>
+      </div>
+      <span class="pill">MICRO-SAAS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Add Lead / Follow-Up</h2>
+        <label for="leadName">Prospect / Brand Name</label>
+        <input id="leadName" type="text" value="Alpine Trail Gear Co.">
+
+        <label for="marketZone">Target Market</label>
+        <select id="marketZone">
+          <option value="USA">USA</option>
+          <option value="UK">UK</option>
+          <option value="Germany">Germany</option>
+          <option value="Australia">Australia</option>
+          <option value="EU">EU</option>
+          <option value="APAC">APAC</option>
+        </select>
+
+        <label for="stageSelect">Outreach Stage</label>
+        <select id="stageSelect">
+          <option value="Demo Sent">Demo Sent</option>
+          <option value="Follow-Up Due">Follow-Up Due</option>
+          <option value="Quote Shared">Quote Shared</option>
+          <option value="Won">Won</option>
+        </select>
+
+        <label for="nextNote">Next Action / Demo Angle</label>
+        <input id="nextNote" type="text" value="Send 30s demo of Content Engine + Travel Planner">
+
+        <div class="btns">
+          <button type="button" id="addLeadBtn">Add to Pipeline</button>
+          <button type="button" class="ghost" id="copyBtn">Copy List</button>
+          <button type="button" class="ghost" id="dlCsvBtn">Download .CSV</button>
+        </div>
+        <div class="status" id="statusLine">Pipeline ready with sample lead.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Pipeline Log</h2>
+        <label for="pipelineArea">Tracked Leads (CSV / Summary)</label>
+        <textarea id="pipelineArea"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const leadName = document.getElementById("leadName");
+      const marketZone = document.getElementById("marketZone");
+      const stageSelect = document.getElementById("stageSelect");
+      const nextNote = document.getElementById("nextNote");
+      const pipelineArea = document.getElementById("pipelineArea");
+      const statusLine = document.getElementById("statusLine");
+
+      const leads = [
+        {
+          name: "Nordic Travel & Gear Studio",
+          market: "EU",
+          stage: "Demo Sent",
+          note: "Shared live Travel Budget & Itinerary demo"
+        }
+      ];
+
+      function csvEscape(val) {
+        return "\"" + String(val).replace(/"/g, "\"\"") + "\"";
+      }
+
+      function renderLeads() {
+        const header = "Prospect,Market,Stage,Next Action";
+        const rows = leads.map((item) =>
+          [
+            csvEscape(item.name),
+            csvEscape(item.market),
+            csvEscape(item.stage),
+            csvEscape(item.note)
+          ].join(",")
+        );
+        pipelineArea.value = [header].concat(rows).join("\n");
+      }
+
+      document.getElementById("addLeadBtn").addEventListener("click", function () {
+        const name = leadName.value.trim();
+        if (!name) {
+          statusLine.textContent = "Please enter a prospect name first.";
+          return;
+        }
+        leads.push({
+          name: name,
+          market: marketZone.value,
+          stage: stageSelect.value,
+          note: nextNote.value.trim() || "Follow up with live demo"
+        });
+        renderLeads();
+        statusLine.textContent = "Added \"" + name + "\" (" + leads.length + " total leads).";
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        pipelineArea.select();
+        document.execCommand("copy");
+        statusLine.textContent = "Copied pipeline list to clipboard.";
+      });
+
+      document.getElementById("dlCsvBtn").addEventListener("click", function () {
+        const blob = new Blob([pipelineArea.value + "\n"], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_leads_pipeline.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusLine.textContent = "Downloaded trtt_leads_pipeline.csv.";
+      });
+
+      renderLeads();
+    })();
+  </script>
+</body>
+</html>
