@@ -99,7 +99,8 @@ export function exportRecords(events, redact = true) {
   return events.map(event => redact ? redactValue(event.raw) : event.raw);
 }
 
-if (typeof document !== "undefined") {\nconst $ = id => document.getElementById(id);
+if (typeof document !== "undefined") {
+const $ = id => document.getElementById(id);
 let events = [];
 let lastSummary = null;
 
