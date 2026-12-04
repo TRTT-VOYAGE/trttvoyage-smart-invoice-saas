@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Token &amp; Cost Estimator — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>AI Token &amp; Cost Estimator</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">AI Companion SaaS #15 · DR-TRTT-OPS-001 · Token &amp; Batch Budget Math</div>
+      </div>
+      <span class="pill">AI UTILITY v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Prompt Volume &amp; Rate Inputs</h2>
+        <label for="sampleText">Sample Prompt / Text (Auto-estimates input tokens)</label>
+        <textarea id="sampleText" style="min-height:95px;">Summarize this article into 5 actionable bullet points and create a short social post with a clear call to action.</textarea>
+
+        <label for="expectedOutTokens">Expected Output Tokens per Run</label>
+        <input id="expectedOutTokens" type="number" min="10" max="128000" value="350">
+
+        <label for="runsCount">Number of Runs / Requests</label>
+        <input id="runsCount" type="number" min="1" max="10000000" value="1000">
+
+        <label for="inRatePer1M">Input Rate ($ per 1M tokens)</label>
+        <input id="inRatePer1M" type="number" min="0" step="0.01" value="0.50">
+
+        <label for="outRatePer1M">Output Rate ($ per 1M tokens)</label>
+        <input id="outRatePer1M" type="number" min="0" step="0.01" value="1.50">
+
+        <div class="btns">
+          <button type="button" id="calcBtn">Calculate Cost</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Breakdown</button>
+          <button type="button" class="ghost" id="dlBtn">Download .TXT</button>
+        </div>
+        <div class="status" id="statusBar">Ready to estimate token usage and cost.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Token &amp; Cost Breakdown</h2>
+        <label for="estOutput">Projection Summary</label>
+        <textarea id="estOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sampleText = document.getElementById("sampleText");
+      const expectedOutTokens = document.getElementById("expectedOutTokens");
+      const runsCount = document.getElementById("runsCount");
+      const inRatePer1M = document.getElementById("inRatePer1M");
+      const outRatePer1M = document.getElementById("outRatePer1M");
+      const estOutput = document.getElementById("estOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function estimateTokensFromText(str) {
+        const cleaned = str.trim();
+        if (!cleaned) return 0;
+        const words = cleaned.split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words * 1.33));
+      }
+
+      function calculate() {
+        const inTokensPerRun = estimateTokensFromText(sampleText.value);
+        const outTokensPerRun = Math.max(0, parseInt(expectedOutTokens.value, 10) || 0);
+        const runs = Math.max(1, parseInt(runsCount.value, 10) || 1);
+        const inRate = Math.max(0, parseFloat(inRatePer1M.value) || 0);
+        const outRate = Math.max(0, parseFloat(outRatePer1M.value) || 0);
+
+        const totalInTokens = inTokensPerRun * runs;
+        const totalOutTokens = outTokensPerRun * runs;
+
+        const inCost = (totalInTokens / 1000000) * inRate;
+        const outCost = (totalOutTokens / 1000000) * outRate;
+        const totalCost = inCost + outCost;
+        const costPerRun = totalCost / runs;
+
+        estOutput.value = [
+          "=== AI TOKEN & COST ESTIMATE ===",
+          "Estimated Input Tokens / Run: ~" + inTokensPerRun,
+          "Expected Output Tokens / Run: " + outTokensPerRun,
+          "Total Runs: " + runs.toLocaleString(),
+          "",
+          "Total Input Tokens: " + totalInTokens.toLocaleString(),
+          "Total Output Tokens: " + totalOutTokens.toLocaleString(),
+          "",
+          "Input Cost: $" + inCost.toFixed(4),
+          "Output Cost: $" + outCost.toFixed(4),
+          "Estimated Total Cost: $" + totalCost.toFixed(4),
+          "Average Cost / Run: $" + costPerRun.toFixed(6)
+        ].join("\n");
+
+        statusBar.textContent = "Estimated $" + totalCost.toFixed(4) + " across " + runs.toLocaleString() + " runs.";
+      }
+
+      document.getElementById("calcBtn").addEventListener("click", calculate);
+      [sampleText, expectedOutTokens, runsCount, inRatePer1M, outRatePer1M]
+        .forEach((el) => el.addEventListener("input", calculate));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        estOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied cost estimate to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([estOutput.value + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_ai_cost_estimate.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_ai_cost_estimate.txt.";
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
