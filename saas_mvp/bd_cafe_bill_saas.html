@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangladeshi Cafe POS &amp; Bill SaaS — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 10px; }
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 9px;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .row3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-top: 8px;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      background: #232C59;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--bright-gold); color: var(--bright-gold); }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button.primary {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .item-list {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+    .del-btn {
+      background: transparent;
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .receipt-box {
+      background: #FFFFFF;
+      color: #111111;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      border: 2px dashed #64748B;
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .head, .no-print { display: none !important; }
+      .receipt-box { border: none; width: 80mm; margin: 0 auto; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Bangladeshi Cafe POS &amp; Bill SaaS</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS #21 · DR-TRTT-OPS-001 · BDT (৳) Receipt, NBR VAT &amp; Thermal Print</div>
+      </div>
+      <span class="pill">CAFE POS v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card no-print">
+        <h2>1. Cafe Info &amp; Order Setup</h2>
+        <div class="row2">
+          <div>
+            <label for="cafeName">Cafe / Restaurant Name</label>
+            <input id="cafeName" type="text" value="Dhaka Brew &amp; Bistro">
+          </div>
+          <div>
+            <label for="binInput">BIN / Mushak Reg. No.</label>
+            <input id="binInput" type="text" value="004512890-0102">
+          </div>
+        </div>
+
+        <label for="cafeAddress">Branch Location &amp; Phone</label>
+        <input id="cafeAddress" type="text" value="House 14, Road 11, Banani, Dhaka · +880 1700-000000">
+
+        <div class="row2">
+          <div>
+            <label for="orderType">Order Type &amp; Table</label>
+            <input id="orderType" type="text" value="Dine-In · Table 04">
+          </div>
+          <div>
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod">
+              <option value="bKash" selected>bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Cash">Cash (BDT)</option>
+              <option value="Card / POS">Card / POS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="vatRate">Bangladesh NBR VAT Rate (%)</label>
+            <select id="vatRate">
+              <option value="5" selected>5% — Restaurant Standard (S001.20)</option>
+              <option value="7.5">7.5% — Non-AC / Sweet &amp; Bakery</option>
+              <option value="15">15% — Standard Hotel / Bar Rate</option>
+              <option value="0">0% — Turnover / Exempt</option>
+            </select>
+          </div>
+          <div>
+            <label for="serviceCharge">Service Charge (%)</label>
+            <input id="serviceCharge" type="number" min="0" max="25" step="0.5" value="0">
+          </div>
+        </div>
+
+        <label for="discountAmount">Discount (৳ BDT)</label>
+        <input id="discountAmount" type="number" min="0" step="5" value="0">
+
+        <h2 style="margin-top:16px;">2. Quick-Add Bangladeshi Cafe Menu</h2>
+        <div class="preset-bar">
+          <button type="button" class="preset-btn" data-name="Iced Spanish Latte" data-price="340">+ Iced Latte (৳340)</button>
+          <button type="button" class="preset-btn" data-name="Cappuccino (Regular)" data-price="260">+ Cappuccino (৳260)</button>
+          <button type="button" class="preset-btn" data-name="Cold Brew Tonic" data-price="320">+ Cold Brew (৳320)</button>
+          <button type="button" class="preset-btn" data-name="Smoked Chicken Sandwich" data-price="420">+ Chicken Sandwich (৳420)</button>
+          <button type="button" class="preset-btn" data-name="Fudge Brownie" data-price="220">+ Brownie (৳220)</button>
+          <button type="button" class="preset-btn" data-name="Masala Milk Tea" data-price="120">+ Masala Tea (৳120)</button>
+        </div>
+
+        <div class="row3">
+          <div>
+            <label for="customName">Custom Item</label>
+            <input id="customName" type="text" placeholder="e.g. Chicken Pasta">
+          </div>
+          <div>
+            <label for="customPrice">Price (৳)</label>
+            <input id="customPrice" type="number" min="1" value="350">
+          </div>
+          <div>
+            <label for="customQty">Qty</label>
+            <input id="customQty" type="number" min="1" value="1">
+          </div>
+          <button type="button" class="primary" id="addItemBtn">Add</button>
+        </div>
+
+        <div class="item-list" id="itemList"></div>
+        <div class="status" id="statusBar">POS ready. Tap any menu preset or add custom items.</div>
+      </section>
+
+      <section class="card">
+        <h2 class="no-print">3. Customer Receipt Preview (80mm Thermal)</h2>
+        <div class="receipt-box" id="receiptBox"></div>
+        <div class="btns no-print">
+          <button type="button" class="primary" id="printBtn">Print Thermal Receipt</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Bill Text</button>
+          <button type="button" class="ghost" id="newOrderBtn">New Order</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cafeName = document.getElementById("cafeName");
+      const binInput = document.getElementById("binInput");
+      const cafeAddress = document.getElementById("cafeAddress");
+      const orderType = document.getElementById("orderType");
+      const paymentMethod = document.getElementById("paymentMethod");
+      const vatRate = document.getElementById("vatRate");
+      const serviceCharge = document.getElementById("serviceCharge");
+      const discountAmount = document.getElementById("discountAmount");
+      const customName = document.getElementById("customName");
+      const customPrice = document.getElementById("customPrice");
+      const customQty = document.getElementById("customQty");
+      const itemList = document.getElementById("itemList");
+      const receiptBox = document.getElementById("receiptBox");
+      const statusBar = document.getElementById("statusBar");
+
+      let invoiceCounter = 1001;
+      let items = [
+        { name: "Iced Spanish Latte", price: 340, qty: 2 },
+        { name: "Smoked Chicken Sandwich", price: 420, qty: 1 }
+      ];
+
+      function padLine(left, right, width) {
+        const w = width || 40;
+        const space = Math.max(1, w - left.length - right.length);
+        return left + " ".repeat(space) + right;
+      }
+
+      function addOrIncrement(name, price, qty) {
+        const existing = items.find((it) => it.name.toLowerCase() === name.toLowerCase() && it.price === price);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          items.push({ name: name, price: price, qty: qty });
+        }
+        render();
+      }
+
+      function render() {
+        itemList.innerHTML = "";
+        items.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML =
+            "<span>" + it.qty + "x " + it.name + " (৳" + it.price + ")</span>" +
+            "<span><strong>৳" + (it.qty * it.price).toFixed(0) + "</strong>" +
+            "<button type=\"button\" class=\"del-btn\" data-idx=\"" + idx + "\">X</button></span>";
+          itemList.appendChild(row);
+        });
+
+        itemList.querySelectorAll(".del-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const idx = parseInt(btn.getAttribute("data-idx"), 10);
+            items.splice(idx, 1);
+            render();
+          });
+        });
+
+        const subtotal = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+        const discount = Math.min(subtotal, Math.max(0, parseFloat(discountAmount.value) || 0));
+        const taxableBase = Math.max(0, subtotal - discount);
+        const scPct = Math.max(0, parseFloat(serviceCharge.value) || 0);
+        const vatPct = Math.max(0, parseFloat(vatRate.value) || 0);
+
+        const scVal = taxableBase * (scPct / 100);
+        const vatVal = taxableBase * (vatPct / 100);
+        const grandTotal = Math.round(taxableBase + scVal + vatVal);
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("en-GB") + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        const lines = [
+          "========================================",
+          (cafeName.value.trim() || "BANGLADESHI CAFE").toUpperCase(),
+          cafeAddress.value.trim() || "Dhaka, Bangladesh",
+          "BIN / Mushak: " + (binInput.value.trim() || "N/A"),
+          "========================================",
+          padLine("Bill #: INV-" + invoiceCounter, dateStr, 40),
+          padLine("Order: " + (orderType.value.trim() || "Dine-In"), "Pay: " + paymentMethod.value, 40),
+          "----------------------------------------",
+          padLine("ITEM x QTY", "AMOUNT (BDT)", 40),
+          "----------------------------------------"
+        ];
+
+        if (!items.length) {
+          lines.push("  (No items added yet)");
+        } else {
+          items.forEach((it) => {
+            const label = it.name.slice(0, 24) + " x" + it.qty;
+            const amt = "৳" + (it.price * it.qty).toFixed(2);
+            lines.push(padLine(label, amt, 40));
+          });
+        }
+
+        lines.push("----------------------------------------");
+        lines.push(padLine("Subtotal:", "৳" + subtotal.toFixed(2), 40));
+        if (discount > 0) {
+          lines.push(padLine("Discount:", "-৳" + discount.toFixed(2), 40));
+        }
+        if (scPct > 0) {
+          lines.push(padLine("Service Charge (" + scPct + "%):", "৳" + scVal.toFixed(2), 40));
+        }
+        lines.push(padLine("NBR VAT (" + vatPct + "%):", "৳" + vatVal.toFixed(2), 40));
+        lines.push("========================================");
+        lines.push(padLine("NET PAYABLE (ROUNDED):", "৳" + grandTotal.toFixed(2), 40));
+        lines.push("========================================");
+        lines.push("   Dhonnobad! Thank you for visiting.   ");
+        lines.push("      Powered by TRTT Cafe POS SaaS     ");
+
+        receiptBox.textContent = lines.join("\n");
+        statusBar.textContent = "Bill #INV-" + invoiceCounter + " · Net Payable: ৳" + grandTotal + " (" + paymentMethod.value + ")";
+      }
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const name = btn.getAttribute("data-name");
+          const price = parseFloat(btn.getAttribute("data-price")) || 0;
+          addOrIncrement(name, price, 1);
+        });
+      });
+
+      document.getElementById("addItemBtn").addEventListener("click", function () {
+        const name = customName.value.trim();
+        const price = Math.max(1, parseFloat(customPrice.value) || 0);
+        const qty = Math.max(1, parseInt(customQty.value, 10) || 1);
+        if (!name) {
+          statusBar.textContent = "Enter an item name before adding.";
+          return;
+        }
+        addOrIncrement(name, price, qty);
+        customName.value = "";
+      });
+
+      [cafeName, binInput, cafeAddress, orderType, paymentMethod, vatRate, serviceCharge, discountAmount]
+        .forEach((el) => el.addEventListener("input", render));
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        navigator.clipboard.writeText(receiptBox.textContent);
+        statusBar.textContent = "Copied BDT receipt text to clipboard.";
+      });
+
+      document.getElementById("newOrderBtn").addEventListener("click", function () {
+        invoiceCounter += 1;
+        items = [];
+        discountAmount.value = "0";
+        render();
+        statusBar.textContent = "Started new order #INV-" + invoiceCounter + ".";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
