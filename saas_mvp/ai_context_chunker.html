@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Context &amp; Document Chunker — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 225px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>AI Context &amp; Document Chunker</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">AI Companion SaaS #20 · DR-TRTT-OPS-001 · Split Long Docs for Reliable AI Ingestion</div>
+      </div>
+      <span class="pill">AI UTILITY v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Long Document &amp; Chunk Settings</h2>
+        <label for="docTitle">Document / Knowledge Pack Label</label>
+        <input id="docTitle" type="text" value="Client Operations SOP &amp; Onboarding Guide">
+
+        <label for="wordsPerChunk">Max Words per Chunk</label>
+        <select id="wordsPerChunk">
+          <option value="150">150 words (~200 tokens — Strict / Short Prompts)</option>
+          <option value="350" selected>350 words (~465 tokens — Balanced AI Context)</option>
+          <option value="750">750 words (~1,000 tokens — Deep Analysis)</option>
+        </select>
+
+        <label for="overlapWords">Overlap Words Between Chunks</label>
+        <select id="overlapWords">
+          <option value="0">0 words (No Overlap)</option>
+          <option value="25" selected>25 words (Preserve Continuity)</option>
+          <option value="50">50 words (High Context Overlap)</option>
+        </select>
+
+        <label for="longDocInput">Paste Long Text / Transcript / SOP</label>
+        <textarea id="longDocInput" style="min-height:130px;">When onboarding a new client workflow, start by documenting every manual step from raw input to final export. Identify where copy-pasting or formatting slows down delivery. Build lightweight browser utilities that run locally with zero server friction, verify edge cases with sample inputs, and publish a clear live demo link so stakeholders can test outcomes immediately before scaling.</textarea>
+
+        <div class="btns">
+          <button type="button" id="chunkBtn">Split Into AI Chunks</button>
+          <button type="button" class="ghost" id="copyBtn">Copy All Chunks</button>
+          <button type="button" class="ghost" id="dlBtn">Download .MD</button>
+        </div>
+        <div class="status" id="statusBar">Ready to split long documents for AI prompts.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Numbered Prompt-Ready Chunks</h2>
+        <label for="chunkOutput">Structured Context Blocks</label>
+        <textarea id="chunkOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const docTitle = document.getElementById("docTitle");
+      const wordsPerChunk = document.getElementById("wordsPerChunk");
+      const overlapWords = document.getElementById("overlapWords");
+      const longDocInput = document.getElementById("longDocInput");
+      const chunkOutput = document.getElementById("chunkOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function buildChunks() {
+        const title = docTitle.value.trim() || "Reference Document";
+        const size = Math.max(20, parseInt(wordsPerChunk.value, 10) || 350);
+        const overlap = Math.min(Math.floor(size / 2), Math.max(0, parseInt(overlapWords.value, 10) || 0));
+        const words = longDocInput.value.trim().split(/\s+/).filter(Boolean);
+
+        if (!words.length) {
+          chunkOutput.value = "Paste a long document on the left to split it into AI-ready chunks.";
+          statusBar.textContent = "Waiting for document text.";
+          return;
+        }
+
+        const chunks = [];
+        const step = Math.max(1, size - overlap);
+        for (let i = 0; i < words.length; i += step) {
+          const slice = words.slice(i, i + size);
+          chunks.push(slice.join(" "));
+          if (i + size >= words.length) break;
+        }
+
+        const total = chunks.length;
+        const formatted = chunks.map((body, idx) => {
+          const num = idx + 1;
+          const approxTokens = Math.round(body.split(/\s+/).length * 1.33);
+          return [
+            "=== [CHUNK " + num + "/" + total + " | " + title + " | ~" + approxTokens + " tokens] ===",
+            "Instruction: Read and store Part " + num + " of " + total + ". Wait until all parts are provided before summarizing.",
+            "",
+            body,
+            ""
+          ].join("\n");
+        });
+
+        chunkOutput.value = formatted.join("\n");
+        statusBar.textContent = "Split " + words.length + " words into " + total + " chunk(s) (" + overlap + "-word overlap).";
+      }
+
+      document.getElementById("chunkBtn").addEventListener("click", buildChunks);
+      [docTitle, wordsPerChunk, overlapWords, longDocInput]
+        .forEach((el) => el.addEventListener("input", buildChunks));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        chunkOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied all chunks to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([chunkOutput.value + "\n"], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_ai_context_chunks.md";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_ai_context_chunks.md.";
+      });
+
+      buildChunks();
+    })();
+  </script>
+</body>
+</html>
