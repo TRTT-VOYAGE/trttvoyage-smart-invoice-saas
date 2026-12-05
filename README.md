@@ -84,3 +84,20 @@ See [FORKING.md](FORKING.md) for the safe onboarding model.
 ## Language and implementation policy
 
 Keep each standalone tool simple and browser-first. Use HTML for document structure, CSS for presentation, JavaScript/TypeScript for interaction, Python for build or validation tooling, and JSON for data/configuration where those languages solve real needs. Do not add filler code to manipulate GitHub language statistics. Test each addition and document browser support and data handling.
+
+
+## 👑💎 TRTT Network Navigation
+
+Use this network index to move between verified public TRTT Voyage destinations. Private repositories and backup stores are intentionally not linked here.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [TRTT Voyage source repository](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet.
