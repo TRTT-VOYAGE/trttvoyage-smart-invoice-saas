@@ -1,0 +1,22 @@
+name: Universal menu adapter validation
+on:
+  pull_request:
+    paths:
+      - "trtt-owned-navigation.js"
+      - "navigation/menu-catalog.json"
+      - ".github/workflows/universal-menu-adapter-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: node --check trtt-owned-navigation.js
+      - name: Parse shared menu catalogue
+        run: node -e 'JSON.parse(require("node:fs").readFileSync("navigation/menu-catalog.json", "utf8"))'
