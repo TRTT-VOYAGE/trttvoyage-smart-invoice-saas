@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Multi-Channel Adapter &amp; Character Guard — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --cyan: #67E8F9;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .head h1 { font-size: 1.45rem; color: var(--bright-gold); }
+    .pill {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bright-gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 225px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .status { margin-top: 10px; font-size: 0.82rem; color: var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>AI Multi-Channel Adapter &amp; Character Guard</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">AI Companion SaaS #19 · DR-TRTT-OPS-001 · 1 Draft to 4 Channels</div>
+      </div>
+      <span class="pill">AI UTILITY v0.1</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Core Message &amp; Call-to-Action</h2>
+        <label for="coreDraft">Source Idea / AI Draft</label>
+        <textarea id="coreDraft" style="min-height:130px;">Most teams waste hours cleaning messy AI responses by hand. We built a lightweight browser toolkit that structures prompts, verifies claims, and formats clean outputs in seconds without heavy setup.</textarea>
+
+        <label for="ctaLink">Live Demo / Action Link</label>
+        <input id="ctaLink" type="url" value="https://trttvoyage.com/saas_mvp/index.html">
+
+        <label for="audienceTone">Target Voice</label>
+        <select id="audienceTone">
+          <option value="Direct & Practical (Founders & Operators)" selected>Direct &amp; Practical (Founders &amp; Operators)</option>
+          <option value="Consultative & ROI-Focused (Agencies & B2B)">Consultative &amp; ROI-Focused (Agencies &amp; B2B)</option>
+          <option value="Crisp & Informative (Creators & Publishers)">Crisp &amp; Informative (Creators &amp; Publishers)</option>
+        </select>
+
+        <div class="btns">
+          <button type="button" id="buildChannelsBtn">Adapt to All Channels</button>
+          <button type="button" class="ghost" id="copyBtn">Copy Pack</button>
+          <button type="button" class="ghost" id="dlBtn">Download .MD</button>
+        </div>
+        <div class="status" id="statusBar">Ready to adapt draft across channels.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Channel-Ready Drafts &amp; Character Counts</h2>
+        <label for="channelOutput">Formatted Multi-Channel Pack</label>
+        <textarea id="channelOutput"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const coreDraft = document.getElementById("coreDraft");
+      const ctaLink = document.getElementById("ctaLink");
+      const audienceTone = document.getElementById("audienceTone");
+      const channelOutput = document.getElementById("channelOutput");
+      const statusBar = document.getElementById("statusBar");
+
+      function adaptChannels() {
+        const text = coreDraft.value.trim() || "Share your core update here.";
+        const link = ctaLink.value.trim() || "https://trttvoyage.com/saas_mvp/index.html";
+        const tone = audienceTone.value;
+
+        const firstSentence = text.split(/(?<=[.!?])\s+/)[0] || text;
+        const xPostRaw = firstSentence + " Try the live browser tools: " + link;
+        const xPost = xPostRaw.length <= 280 ? xPostRaw : xPostRaw.slice(0, 276) + "...";
+
+        const linkedinPost = [
+          firstSentence,
+          "",
+          text,
+          "",
+          "Test the live workflow here: " + link
+        ].join("\n");
+
+        const telegramPost = [
+          "**Quick Workflow Upgrade**",
+          text,
+          "",
+          "Open Live Tool: " + link
+        ].join("\n");
+
+        const emailSnippet = [
+          "Subject: Quick tool to speed up your AI workflow",
+          "",
+          "Hi there,",
+          text,
+          "",
+          "You can test it directly in your browser here: " + link
+        ].join("\n");
+
+        channelOutput.value = [
+          "# Multi-Channel Adaptation Pack",
+          "Tone Profile: " + tone,
+          "",
+          "## 1. X / Short Social (" + xPost.length + "/280 chars)",
+          xPost,
+          "",
+          "## 2. LinkedIn Post (" + linkedinPost.length + " chars)",
+          linkedinPost,
+          "",
+          "## 3. Telegram Channel Broadcast",
+          telegramPost,
+          "",
+          "## 4. Short Outreach Email",
+          emailSnippet
+        ].join("\n");
+
+        statusBar.textContent = "Adapted draft for X (" + xPost.length + "/280 chars), LinkedIn, Telegram, and Email.";
+      }
+
+      document.getElementById("buildChannelsBtn").addEventListener("click", adaptChannels);
+      [coreDraft, ctaLink, audienceTone]
+        .forEach((el) => el.addEventListener("input", adaptChannels));
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        channelOutput.select();
+        document.execCommand("copy");
+        statusBar.textContent = "Copied multi-channel pack to clipboard.";
+      });
+
+      document.getElementById("dlBtn").addEventListener("click", function () {
+        const blob = new Blob([channelOutput.value + "\n"], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_channel_pack.md";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusBar.textContent = "Downloaded trtt_channel_pack.md.";
+      });
+
+      adaptChannels();
+    })();
+  </script>
+</body>
+</html>
